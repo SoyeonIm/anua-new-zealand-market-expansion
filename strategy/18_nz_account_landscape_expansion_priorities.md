@@ -21,7 +21,7 @@ A particularly important route-to-market finding is Frostbland's July 2026 annou
 | HIKOCO | Specialist chain | No ANUA listing confirmed in reviewed source | Prospect to validate |
 | Kiss & Makeup | Independent specialist | ANUA named among carried brands | Prospect / current distribution to validate |
 
-Sources: S054–S059. Public listings and company statements are dynamic; validate directly before outreach.
+Sources: S014, S054–S060. Public listings and company statements are dynamic; validate directly before outreach.
 
 ## 2. Important route-to-market implication
 
@@ -71,7 +71,7 @@ HIKOCO describes a six-store NZ K-Beauty network and a curated discovery proposi
 **Potential play:** a new-account prospect only after checking existing ranging, buyer interest, distributor coverage and commercial fit.
 
 ### K-Beauty Shop NZ / Kiss & Makeup — specialist channel depth
-Both retailers publicly list ANUA (S014, S060). Their specialist customer bases may support education-led assortment and long-tail product discovery.
+K-Beauty Shop NZ has a dedicated ANUA collection (S014). Kiss & Makeup names ANUA among the brands it carries (S060), but current SKU availability and supply route should be reconfirmed. Their specialist customer bases may support education-led assortment and long-tail product discovery.
 
 **Potential play:** analyse SKU velocity, stock turns, repeat purchase and bundle economics before proposing range expansion.
 
