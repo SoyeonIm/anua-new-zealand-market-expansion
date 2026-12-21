@@ -124,3 +124,5 @@ Korean explanations will be retained in the working research notes where they cl
 
 - **NZ Account Landscape & Expansion Priorities** — distinguishes existing ANUA retail accounts from prospects, incorporates the Frostbland distributor route-to-market signal, and prioritises account diligence. See `strategy/18_nz_account_landscape_expansion_priorities.md`.
 - **Reproducible account visualisation** — run `python scripts/account_landscape.py` to generate `visuals/generated/nz_account_landscape.png` and `outputs/nz_account_landscape_summary.csv`.
+
+- **Account Intelligence Matrix** — replaces equal-length categorical bars with a decision-oriented matrix showing channel, evidence status, research priority and next commercial action. Regenerate with `python scripts/account_landscape.py`.
