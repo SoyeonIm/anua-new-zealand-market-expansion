@@ -1,89 +1,65 @@
-# ANUA | New Zealand Market Intelligence
+# ANUA 뉴질랜드 시장 분석
 
-A commercial assessment of ANUA's New Zealand retail presence, competitive position and account growth opportunities.
+뉴질랜드 K-Beauty 유통 환경에서 ANUA의 현재 입지, 주요 리테일 채널, 가격 포지셔닝과 소비자 반응 신호를 조사한 상업 전략 프로젝트입니다.
 
-## Overview
+**핵심 질문:** 이미 뉴질랜드 온라인 유통망에 진입한 ANUA가 기존 계정의 생산성을 높이고, 어떤 채널에서 추가 성장 기회를 검토해야 하는가?
 
-ANUA is already listed across several New Zealand-facing retail channels. This analysis focuses on the next stage of market development: improving existing account performance, understanding channel roles, reviewing price and assortment positioning, and identifying opportunities for incremental reach.
+## 핵심 결과
 
-## Commercial growth strategy
+- **7개 계정 검토 / 4개 계정에서 온라인 ANUA 노출 확인** — 온라인 리스팅 기준이며 매장 입점이나 판매 실적을 의미하지 않습니다.
+- **한국산 HS 330499 수입 비중 8.6%** — 2025년 뉴질랜드 수입액 기준. 화장품·스킨케어를 포함하는 광범위한 품목 코드로, 순수 스킨케어 시장 규모나 ANUA 점유율은 아닙니다.
+- **동일 제품 가격 관찰 범위 NZ$33–49** — Azelaic Acid 10 Hyaluron Redness Soothing Serum 30ml의 공개 온라인 가격 표본. 프로모션과 판매처 조건을 함께 확인해야 합니다.
+- **Sephora NZ에서 PDRN Hydrating Capsule Mist 리뷰 155개 확인** — 제품 페이지의 공개 리뷰 수이며 판매량이나 뉴질랜드 소비자만의 반응을 뜻하지 않습니다.
+- **유통 경로 확인이 선행 과제** — Frostbland의 AU·NZ 유통 파트너십 발표와 일부 리테일러의 공식 유통 관련 표기가 있어, 계정별 공급 주체와 계약 범위를 확인해야 합니다.
 
-The [New Zealand Growth Plan](growth-plan.html) translates competitor operating models into account-specific plays, a hero-SKU scorecard, a controlled retail pilot and a partner data request. Supporting research is in [Competitor Growth Playbooks](research/competitor_growth_playbooks.md), with a structured comparison in [competitor_playbook_benchmark.csv](data/competitor_playbook_benchmark.csv).
+## 분석 흐름
 
-## Latest commercial intelligence
+1. **시장 맥락** — UN Comtrade 기반 HS 330499 수입 흐름으로 한국 공급 기반을 확인했습니다.
+2. **계정 및 채널** — Chemist Warehouse / Ultra Beauty, Farmers, Sephora NZ, W Cosmetics, K-Beauty Shop NZ 등 7개 계정의 공개 노출과 채널 역할을 비교했습니다.
+3. **가격 및 경쟁 구도** — 동일 제품·용량을 우선해 ANUA 가격을 비교하고, Farmers의 K-Beauty 브랜드 구색을 카테고리 맥락으로 살펴봤습니다.
+4. **소비자 반응 신호** — Sephora NZ의 제품별 평점과 리뷰 수, 상품 구색을 확인했습니다.
+5. **사업적 시사점** — 기존 계정의 SKU별 판매·재고 데이터를 먼저 확보하고, 채널별 역할에 맞춰 상품과 콘텐츠를 운영하는 방향을 도출했습니다.
 
-- [NZ Pricing Intelligence](pricing-intelligence.html) — dated retail price, promotion and assortment comparison.\n- [NZ K-Beauty Pricing & Retailer Benchmark](research/23_nz_kbeauty_pricing_retailer_benchmark.md) — methodology, account implications and data request.\n- [Price observations CSV](data/nz_kbeauty_price_observations.csv) and [channel economics dictionary](data/channel_economics_model_dictionary.csv).
+## 핵심 시사점
 
-## Analysis areas
+- **기존 계정 생산성 우선:** 신규 입점 수보다 SKU별 sell-out, in-stock, store ranging, PDP conversion을 먼저 확인해야 합니다.
+- **채널별 역할 구분:** 약국형 리테일은 접근성과 핵심 SKU 가용성, 백화점은 니즈 기반 구색, 프레스티지 뷰티는 PDP·리뷰·콘텐츠, 전문점은 제품 발견과 루틴 제안에 초점을 둡니다.
+- **가격은 프로모션과 함께 해석:** 표시 가격만으로 가격 경쟁력이나 마진을 단정하지 않습니다. 정상가, 행사 조건, 공급가와 프로모션 분담을 분리해야 합니다.
+- **확장 전 유통 구조 확인:** 공식 유통 파트너, 계정 소유권, 지역·채널별 공급 범위를 확인한 뒤 신규 거래선을 검토합니다.
 
-- **Market and channel landscape** — retailer footprint, channel roles and account coverage.
-- **Account intelligence** — public evidence of ANUA listings, account priorities and commercial validation questions.
-- **Competitive benchmarking** — product assortment, displayed pricing, ratings and review visibility.
-- **Shopper and category insights** — product discovery, category navigation and customer engagement signals.
-- **Commercial planning** — account actions, performance measures and a 90-day activation roadmap.
-- **Market readiness** — distribution, import and cosmetics compliance considerations.
+## 보고서 및 분석 자료
 
-## Account development
+- [뉴질랜드 시장 전략 보고서](index.html) — 핵심 결과와 차트
+- [가격 및 리테일러 벤치마크](research/23_nz_kbeauty_pricing_retailer_benchmark.md) — 가격 비교 기준과 채널별 시사점
+- [경쟁사 운영 사례 분석](research/competitor_growth_playbooks.md) — 성장·유통 운영 방식 비교
+- [계정 개발 계획](account-development.html) — 계정별 확인 항목과 우선순위
+- [Sell-out 분석 모델](sellout-performance.html) — 파트너 데이터 정의와 KPI 계산
+- [SKU 재고 보충 모델](replenishment.html) — 수요·리드타임 기반 보충 계산
+- [가격 관찰 데이터](data/nz_kbeauty_price_observations.csv)
+- [계정 현황 데이터](data/nz_account_landscape.csv)
+- [전체 출처 기록](sources/source_log.md)
 
-The [NZ Account Development plan](account-development.html) sets account priorities, distributor-route diligence, retailer data requirements and the next commercial actions.
+## 분석 범위 및 한계
 
-## Sales and inventory planning
+본 프로젝트는 **공개 자료 기반의 시장 조사 및 상업적 가설 수립**입니다. 리테일러 웹페이지의 상품 노출, 가격, 리뷰는 조사 시점의 관찰값이며 audited sales, market share, 매장별 입점 또는 재고를 의미하지 않습니다. 수익성 판단에는 실제 공급가, 물류비, 리테일 마진, 프로모션 분담 데이터가 필요합니다.
 
-- [Sell-out performance](sellout-performance.html) — partner sales KPI definitions and validated analysis.
-- [SKU replenishment](replenishment.html) — demand run-rate, lead-time cover and suggested order calculation.
+가격 비교는 상품명과 용량이 일치하는 경우에 한해 like-for-like로 해석했습니다. 사이즈·프로모션 조건이 확인되지 않은 값은 참고 정보로 분리했습니다. 모든 관찰값은 출처 로그의 Source ID와 연결했습니다.
 
-## Sell-out analytics
+## 기술 및 재현
 
-The [Sell-out Performance model](sellout-performance.html) defines the partner data grain, KPI formulas, validation rules and reusable Python analysis. The intake template is intentionally blank until partner data is supplied; public listing and review signals are not treated as sales.
+- **분석:** Python
+- **데이터:** CSV
+- **웹:** HTML, CSS, JavaScript, Chart.js
+- **자동화 모델:** Sell-out 분석, 프로모션 효과 분석, SKU replenishment
 
-## Interactive dashboard
-
-The [New Zealand Market Intelligence dashboard](index.html) brings the account, pricing and Sephora assortment analysis into one responsive view.
-
-It includes:
-- Account evidence register with priority and status filters.
-- Like-for-like retail price comparisons and NZD/100ml unit-price view.
-- Sephora NZ product price, rating and review visibility.
-- Captured assortment by product category.
-- Verified channel-location map and source-linked opportunity register.
-- Joint business plan KPI scorecard and 90-day action plan.
-
-The dashboard uses a restrained, editorial commercial-report layout: flat tables, compact KPI strips and charts with limited explanatory copy.
-
-### Run locally
-
-From the repository root:
+로컬 실행:
 
 ```bash
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000` in a browser. A local web server is required because the dashboard loads its CSV data files using browser fetch requests.
+브라우저에서 `http://localhost:8000`을 열면 보고서를 확인할 수 있습니다. Python 분석 스크립트는 저장소 루트에서 실행하며, 각 스크립트의 입력 CSV 형식은 `data/` 및 `scripts/`의 템플릿과 문서를 참고합니다.
 
-## Repository structure
+## 최신 업데이트
 
-```
-.
-├── index.html
-├── data/
-├── research/
-├── strategy/
-├── sources/
-├── scripts/
-├── outputs/
-└── visuals/
-```
-
-## Research approach
-
-Public retailer pages, company announcements, trade statistics and category commentary are recorded in `sources/source_log.md`. Observations are dated and separated from commercial hypotheses.
-
-Retail listings indicate online availability, not confirmed store-level distribution or sell-through. Displayed ratings and review counts are engagement signals, not sales measures. Price comparisons are limited to comparable products and pack sizes where the captured data supports a like-for-like view.
-
-Commercial recommendations that depend on retailer performance data are presented as validation questions until SKU-level sales, stock, traffic, conversion, promotion and margin data are available.
-
-## Dashboard publication
-
-To publish the dashboard with GitHub Pages, open **Settings → Pages**, select **GitHub Actions** as the build and deployment source, and save. The site will be available at:
-
-`https://soyeonim.github.io/anua-new-zealand-market-expansion/`
+데이터 스냅샷: 2026년 12월 21일. 리테일러 가격·구색·리뷰와 규정은 변경될 수 있으므로 실제 영업 의사결정 전 원문 출처를 다시 확인해야 합니다.
