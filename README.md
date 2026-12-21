@@ -94,3 +94,5 @@ The project is organised around the job's commercial outputs: prospective accoun
 
 - **Sephora NZ Assortment & Shopper Signals** — public product-page rating/review footprint and merchandising placements translated into account questions and a proposed test. See `strategy/15_sephora_nz_assortment_shopper_signals.md`.
 - **Visual assets** — original SVG chart and interpretation notes in `visuals/`.
+
+- **K-Beauty Discovery to Retail Conversion** — translates qualitative NZ shopper signals into a two-layer discovery experience and a retailer-test proposal. See `strategy/16_kbeauty_discovery_to_retail_conversion.md` and `visuals/nz_kbeauty_discovery_to_conversion.svg`.
