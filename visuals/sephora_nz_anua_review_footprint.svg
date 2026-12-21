@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">ANUA product-page review footprint at Sephora New Zealand</title>
+<desc id="desc">Bar chart of displayed review counts on 21 December 2026. PDRN mist 155, PDRN cream 110, Azelaic serum 101, Niacinamide serum 88, Rice toner 57, cleansing foam 38.</desc>
+<rect width="1200" height="760" fill="#f7f8f5"/>
+<text x="72" y="74" font-family="Arial,sans-serif" font-size="18" letter-spacing="3" fill="#557064">ANUA · NEW ZEALAND RETAIL INTELLIGENCE</text>
+<text x="72" y="132" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#172820">Product-page review footprint</text>
+<text x="72" y="172" font-family="Arial,sans-serif" font-size="19" fill="#617168">Sephora NZ · displayed review counts · snapshot: 21 Dec 2026</text>
+<line x1="72" y1="210" x2="1128" y2="210" stroke="#d8dfd8" stroke-width="2"/>
+<g font-family="Arial,sans-serif" font-size="18" fill="#24352c">
+<text x="72" y="278">PDRN Hydrating Capsule Mist</text>
+<text x="72" y="354">PDRN Moisturizing Cream</text>
+<text x="72" y="430">Azelaic Acid 10 Hyaluron Serum</text>
+<text x="72" y="506">Niacinamide 10 TXA 3 Serum</text>
+<text x="72" y="582">Rice 70 Glow Milky Toner</text>
+<text x="72" y="658">Heartleaf Cleansing Foam</text>
+</g>
+<g fill="#dce6dc">
+<rect x="440" y="248" width="560" height="22" rx="11"/><rect x="440" y="324" width="560" height="22" rx="11"/><rect x="440" y="400" width="560" height="22" rx="11"/><rect x="440" y="476" width="560" height="22" rx="11"/><rect x="440" y="552" width="560" height="22" rx="11"/><rect x="440" y="628" width="560" height="22" rx="11"/>
+</g>
+<g fill="#49765e">
+<rect x="440" y="248" width="560" height="22" rx="11"/><rect x="440" y="324" width="398" height="22" rx="11"/><rect x="440" y="400" width="365" height="22" rx="11"/><rect x="440" y="476" width="318" height="22" rx="11"/><rect x="440" y="552" width="206" height="22" rx="11"/><rect x="440" y="628" width="138" height="22" rx="11"/>
+</g>
+<g font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#24352c">
+<text x="1020" y="267">155</text><text x="858" y="343">110</text><text x="825" y="419">101</text><text x="778" y="495">88</text><text x="666" y="571">57</text><text x="598" y="647">38</text>
+</g>
+<text x="72" y="718" font-family="Arial,sans-serif" font-size="15" fill="#69766d">Interpretation: review footprint only — not sales, market share, or verified NZ-only review volume.</text>
+</svg>
