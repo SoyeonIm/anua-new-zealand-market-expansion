@@ -55,8 +55,11 @@ This is independent portfolio research—not an official ANUA strategy or repres
 │   └── 05_regulatory_readiness.md
 ├── strategy/
 │   ├── go_to_market_strategy.md
-│   └── 90_day_launch_plan.md
+│   ├── 90_day_launch_plan.md
+│   └── 09_localization_and_experiment_design.md
 ├── data/
+│   ├── retailer_sku_snapshot.csv
+│   ├── price_observations.csv
 │   └── README.md
 └── sources/
     └── source_log.md
