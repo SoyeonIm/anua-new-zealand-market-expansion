@@ -124,3 +124,8 @@ Use a 13-week view for recent trading and a 52-week view for seasonality. Where 
 ## Sources
 
 The source register and access dates are maintained in `sources/source_log.md`. Key primary sources include retailer-owned ANUA pages, Chemist Warehouse / Ultra Beauty, Farmers, Sephora NZ, W Cosmetics, K-Beauty Shop NZ, Frostbland and Auckland Airport. Source limitations should be retained when the analysis is refreshed.
+
+
+## 6. Sell-out analytics implementation
+
+The reusable intake schema and analysis model are maintained in [sell-out data contract](24_sellout_analytics_data_contract.md), [data/sellout_template.csv](../data/sellout_template.csv) and [scripts/analyse_sellout.py](../scripts/analyse_sellout.py). The model produces account, SKU, weekly trend and stock-availability outputs only from supplied partner data. Public listings and review counts are not used as sales proxies.
