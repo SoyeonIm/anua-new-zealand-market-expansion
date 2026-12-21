@@ -1,0 +1,11 @@
+snapshot_date,retailer,brand,product,category,displayed_price_nzd,rating,review_count,variant_note,source_id,interpretation_limit
+2026-12-21,Sephora NZ,ANUA,Azelaic Acid 10 Hyaluron Redness Soothing Serum,Serum,23.00,4.7,101,2 sizes; displayed entry price,S046,Rating/review count shown on retailer page; not NZ-only verified review sample
+2026-12-21,Sephora NZ,ANUA,PDRN Hyaluronic Acid Hydrating Capsule Mist,Facial mist,54.00,4.7,155,2 sizes,S046,Rating/review count shown on retailer page; not sales
+2026-12-21,Sephora NZ,ANUA,Niacinamide 10 TXA 3 Serum,Serum,52.00,4.5,88,2 sizes,S046,Variant details should be checked
+2026-12-21,Sephora NZ,ANUA,Heartleaf Quercetinol Pore Deep Cleansing Foam,Cleanser,32.00,4.6,38,Single listed size,S046,Rating/review count shown on retailer page
+2026-12-21,Sephora NZ,ANUA,Rice 70 Glow Milky Toner,Toner,49.00,4.6,57,Single listed size,S046,Rating/review count shown on retailer page
+2026-12-21,Sephora NZ,ANUA,PDRN Hyaluronic Acid 100 Moisturizing Cream,Moisturizer,56.00,4.7,110,Single listed size,S046,Rating/review count shown on retailer page
+2026-12-21,Sephora NZ,ANUA,Rice 70 Intensive Moisturizing Milk,Moisturizer,31.50,4.8,29,30% off from displayed RRP NZ$45,S046,Promotional price; do not compare as regular price
+2026-12-21,Sephora NZ,ANUA,Heartleaf Pore Control Cleansing Oil,Cleansing oil,47.00,4.7,33,Single listed size,S046,Rating/review count shown on retailer page
+2026-12-21,Sephora NZ,ANUA,Azelaic 10 + Hyaluron Redness Soothing Pad,Toner pad,52.00,4.3,28,Single listed size,S046,Rating/review count shown on retailer page
+2026-12-21,Sephora NZ,ANUA,Niacinamide 5 TXA Brightening Pad,Toner pad,52.00,4.5,30,Single listed size,S046,Rating/review count shown on retailer page
