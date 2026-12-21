@@ -1,0 +1,12 @@
+snapshot_date,retailer,brand,product,category,price_nzd,rating,review_count,retailer_page_signal,source_id,comparability
+2026-12-21,Sephora NZ,ANUA,Azelaic Acid 10 Hyaluron Redness Soothing Serum,Serum,23,4.7,101,Brand collection and category bestseller page,S046;S053,ANUA price is displayed entry price for multi-size listing
+2026-12-21,Sephora NZ,ANUA,PDRN Hyaluronic Acid Hydrating Capsule Mist,Mist,54,4.7,155,Brand collection and category bestseller page,S046;S053,Product-level benchmark
+2026-12-21,Sephora NZ,ANUA,Niacinamide 10 TXA 3 Serum,Serum,52,4.5,88,Brand collection and category bestseller page,S046;S053,ANUA price is displayed entry price for multi-size listing
+2026-12-21,Sephora NZ,ANUA,PDRN Hyaluronic Acid 100 Moisturizing Cream,Moisturizer,56,4.7,110,Brand collection and category bestseller page,S046;S053,Product-level benchmark
+2026-12-21,Sephora NZ,ANUA,Rice 70 Glow Milky Toner,Toner,49,4.6,57,Brand collection and K-Beauty wishlist page,S046;S048,Product-level benchmark
+2026-12-21,Sephora NZ,ANUA,Heartleaf Quercetinol Pore Deep Cleansing Foam,Cleanser,32,4.6,38,Brand collection and category page,S046;S052,Product-level benchmark
+2026-12-21,Sephora NZ,LANEIGE,Water Bank Blue Hyaluronic Cream Moisturizer,Moisturizer,113,4.4,1945,K-Beauty category page,S052,Not equivalent formula or size; contextual benchmark only
+2026-12-21,Sephora NZ,LANEIGE,Water Bank Blue Hyaluronic Intensive Moisturizer,Moisturizer,65,4.6,816,K-Beauty category page,S052,Not equivalent formula or size; contextual benchmark only
+2026-12-21,Sephora NZ,Aestura,Atobarrier365 Hydro Soothing Cream,Moisturizer,57,4.8,265,K-Beauty category page,S052,Not equivalent formula or size; contextual benchmark only
+2026-12-21,Sephora NZ,Innisfree,Green Tea Ceramide Cream,Moisturizer,48,4.8,247,K-Beauty category page,S052,Not equivalent formula or size; contextual benchmark only
+2026-12-21,Sephora NZ,Biodance,Pore Perfecting Collagen Peptide Cream,Moisturizer,68,4.7,103,K-Beauty category page,S052,Not equivalent formula or size; contextual benchmark only
