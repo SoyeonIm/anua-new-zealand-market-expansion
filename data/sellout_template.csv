@@ -1,0 +1,1 @@
+week_start,retailer,store_id,sku_id,product_name,units_sold,gross_sales_nzd,discount_nzd,returns_units,returns_nzd,net_sales_nzd,opening_stock_units,receipts_units,closing_stock_units,in_stock_days,ranged_days,promo_flag,unit_cost_nzd,trade_spend_nzd,source_type,source_reference
