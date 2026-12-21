@@ -24,7 +24,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Configure GitHub Pages
+      - name: Validate sell-out analytics model\n        run: |\n          python -m py_compile scripts/analyse_sellout.py\n          python scripts/analyse_sellout.py --input data/sellout_template.csv --out /tmp/sellout-template-check\n\n      - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
