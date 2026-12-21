@@ -1,0 +1,10 @@
+retailer,brand,product,category,price_nzd,rating,review_count,source_id,comparison_caveat
+Sephora NZ,ANUA,Heartleaf Quercetinol Pore Deep Cleansing Foam,Cleanser,32.00,4.6,38,S046,Product-specific review signal
+Sephora NZ,ANUA,Rice 70 Glow Milky Toner,Toner,49.00,4.6,57,S046,Product-specific review signal
+Sephora NZ,ANUA,PDRN Hyaluronic Acid 100 Moisturizing Cream,Moisturizer,56.00,4.7,110,S046,Product-specific review signal
+Sephora NZ,ANUA,PDRN Hyaluronic Acid Hydrating Capsule Mist,Mist,54.00,4.7,155,S046,Product-specific review signal
+Sephora NZ,LANEIGE,Water Bank Blue Hyaluronic Cream Moisturizer,Moisturizer,113.00,4.4,1945,S051,Not equivalent formula or pack size; contextual category benchmark only
+Sephora NZ,LANEIGE,Water Bank Blue Hyaluronic Intensive Moisturizer,Moisturizer,65.00,4.6,816,S051,Not equivalent formula or pack size; contextual category benchmark only
+Sephora NZ,Aestura,Atobarrier365 Hydro Soothing Cream,Moisturizer,57.00,4.8,265,S051,Not equivalent formula or pack size; contextual category benchmark only
+Sephora NZ,Biodance,Pore Perfecting Collagen Peptide Cream,Moisturizer,68.00,4.7,103,S051,Not equivalent formula or pack size; contextual category benchmark only
+Sephora NZ,Innisfree,Green Tea Ceramide Cream,Moisturizer,48.00,4.8,247,S051,Not equivalent formula or pack size; contextual category benchmark only
