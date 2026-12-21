@@ -1,0 +1,22 @@
+observation_date,retailer,brand,product,size,category,price_nzd,price_basis,rating,review_count,stock_status,source_id,comparability_note
+2026-12-21,deiji,ANUA,Heartleaf Quercetinol Pore Deep Cleansing Foam,150ml,Cleanser,22.90,displayed_price,5.0,7,listed,S037,Exact product and size captured
+2026-12-21,K-Beauty Shop NZ,ANUA,Heartleaf Quercetinol Pore Deep Cleansing Foam,150ml,Cleanser,25.99,sale_price,,,listed,S042,Exact product and size captured
+2026-12-21,Da Beauty Fashion NZ,ANUA,Heartleaf Quercetinol Pore Deep Cleansing Foam,150ml,Cleanser,32.00,displayed_price,,,listed,S039,Exact product and size captured
+2026-12-21,Sihaa Skin NZ,ANUA,Azelaic Acid 10 Hyaluron Redness Soothing Serum,30ml,Serum,33.00,sale_price,,,listed,S040,Exact product and size captured
+2026-12-21,W Cosmetics NZ,ANUA,Azelaic Acid 10 Hyaluron Redness Soothing Serum,30ml,Serum,46.00,displayed_price,,,listed,S041,Exact product and size captured
+2026-12-21,Da Beauty Fashion NZ,ANUA,Azelaic Acid 10 Hyaluron Redness Soothing Serum,30ml,Serum,49.00,displayed_price,,,listed,S039,Exact product and size captured
+2026-12-21,Chemist Warehouse NZ,ANUA,Azelaic Acid 10 Hyaluron Redness Soothing Serum,30ml,Serum,34.99,displayed_price,,,listed,S019,Reference price $45 shown separately
+2026-12-21,Sihaa Skin NZ,ANUA,Niacinamide 10% + TXA 4% Serum,30ml,Serum,35.00,displayed_price,,,listed,S040,Exact product and size captured
+2026-12-21,Da Beauty Fashion NZ,ANUA,Niacinamide 10+ TXA Serum,30ml,Serum,44.00,displayed_price,,,listed,S039,Formula naming requires confirmation
+2026-12-21,W Cosmetics NZ,ANUA,Niacinamide 10 TXA serum,30ml,Serum,43.00,displayed_price,,,listed,S017,Formula naming requires confirmation
+2026-12-21,Sephora NZ,ANUA,Azelaic Acid 10 Hyaluron Redness Soothing Serum,,Serum,23.00,entry_price,4.7,101,listed,S044,Multiple sizes; do not compare without variant mapping
+2026-12-21,Sephora NZ,ANUA,PDRN Hyaluronic Acid Hydrating Capsule Mist,,Facial mist,54.00,displayed_price,4.7,155,listed,S044,Multiple sizes; do not compare without variant mapping
+2026-12-21,Farmers NZ,Beauty of Joseon,Relief Sun Rice + Niacinamide SPF50+,50ml,Sunscreen,34.95,displayed_price,,,listed,S038,Competitor reference product
+2026-12-21,K-Beauty Shop NZ,Beauty of Joseon,Relief Sun Rice + Probiotics SPF50+,50ml,Sunscreen,31.99,displayed_price,,,listed,S042,Formula version differs; not exact same SKU as Farmers
+2026-12-21,Da Beauty Fashion NZ,Beauty of Joseon,Relief Sun Rice + Niacinamide SPF50+,50g,Sunscreen,32.00,displayed_price,,,listed,S039,Weight not directly interchangeable with ml
+2026-12-21,Farmers NZ,COSRX,Advanced Snail 96 Mucin Power Essence,100ml,Essence,29.95,displayed_price,,,listed,S038,Exact product and size captured
+2026-12-21,Adore Beauty NZ,COSRX,Advanced Snail 96 Mucin Power Essence,100ml,Essence,44.00,displayed_price,,,listed,S043,Exact product and size captured
+2026-12-21,deiji,COSRX,Advanced Snail 96 Mucin Power Essence,100ml,Essence,29.90,displayed_price,4.67,3,listed,S037,Exact product and size captured
+2026-12-21,Sihaa Skin NZ,COSRX,Advanced Snail 96 Mucin Power Essence,100ml,Essence,25.00,displayed_price,,,listed,S040,Exact product and size captured
+2026-12-21,K-Beauty Shop NZ,SKIN1004,Madagascar Centella Hyalu-Cica Water-Fit Sun Serum SPF50+,50ml,Sunscreen,32.99,displayed_price,,,listed,S042,Exact product and size captured
+2026-12-21,Da Beauty Fashion NZ,SKIN1004,Madagascar Centella Hyalu-Cica Water-Fit Sun Serum SPF50+,50ml,Sunscreen,34.00,displayed_price,,,listed,S039,Exact product and size captured
