@@ -6,7 +6,7 @@ A commercial assessment of ANUA's New Zealand retail presence, competitive posit
 
 ANUA is already listed across several New Zealand-facing retail channels. This analysis focuses on the next stage of market development: improving existing account performance, understanding channel roles, reviewing price and assortment positioning, and identifying opportunities for incremental reach.
 
-## Analysis areas
+## Commercial growth strategy\n\nThe [New Zealand Growth Plan](growth-plan.html) translates competitor operating models into account-specific plays, a hero-SKU scorecard, a controlled retail pilot and a partner data request. Supporting research is in [Competitor Growth Playbooks](research/competitor_growth_playbooks.md), with a structured comparison in [competitor_playbook_benchmark.csv](data/competitor_playbook_benchmark.csv).\n\n## Analysis areas
 
 - **Market and channel landscape** — retailer footprint, channel roles and account coverage.
 - **Account intelligence** — public evidence of ANUA listings, account priorities and commercial validation questions.
