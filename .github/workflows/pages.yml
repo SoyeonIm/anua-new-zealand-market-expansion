@@ -26,8 +26,9 @@ jobs:
 
       - name: Validate sell-out analytics model
         run: |
-          python -m py_compile scripts/analyse_sellout.py
+          python -m py_compile scripts/analyse_sellout.py scripts/replenishment_planner.py
           python scripts/analyse_sellout.py --input data/sellout_template.csv --out /tmp/sellout-template-check
+          python scripts/replenishment_planner.py --input data/replenishment_inputs_template.csv --out /tmp/replenishment-template-check
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
