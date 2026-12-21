@@ -20,10 +20,14 @@ ANUA is already listed across several New Zealand-facing retail channels. This a
 The [New Zealand Market Intelligence dashboard](index.html) brings the account, pricing and Sephora assortment analysis into one responsive view.
 
 It includes:
-- Account evidence and research-priority filters.
-- Like-for-like ANUA price comparisons by product and pack size.
+- Account evidence register with priority and status filters.
+- Like-for-like retail price comparisons and NZD/100ml unit-price view.
 - Sephora NZ product price, rating and review visibility.
 - Captured assortment by product category.
+- Verified channel-location map and source-linked opportunity register.
+- Joint business plan KPI scorecard and 90-day action plan.
+
+The dashboard uses a restrained, editorial commercial-report layout: flat tables, compact KPI strips and charts with limited explanatory copy.
 
 ### Run locally
 
