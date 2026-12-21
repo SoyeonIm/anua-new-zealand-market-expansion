@@ -96,3 +96,28 @@ The project is organised around the job's commercial outputs: prospective accoun
 - **Visual assets** — original SVG chart and interpretation notes in `visuals/`.
 
 - **K-Beauty Discovery to Retail Conversion** — translates qualitative NZ shopper signals into a two-layer discovery experience and a retailer-test proposal. See `strategy/16_kbeauty_discovery_to_retail_conversion.md` and `visuals/nz_kbeauty_discovery_to_conversion.svg`.
+
+## Reproducible analysis
+
+Run the competitive benchmark from the repository root:
+
+```bash
+python -m pip install pandas matplotlib
+python scripts/competitive_benchmark.py
+```
+
+Generated outputs:
+- `visuals/generated/brand_review_footprint.png`
+- `visuals/generated/moisturizer_price_rating_map.png`
+- `outputs/brand_summary.csv`
+
+The charts are generated from `data/sephora_nz_competitive_snapshot.csv`. Review counts are descriptive public-page signals, not sales or market share. Product prices are not like-for-like unless pack size, unit price and promotion status are normalised.
+
+## Final deliverable plan
+
+The project will conclude with a concise three-page English commercial report:
+1. **Market & Channel Opportunity** — NZ channel landscape, shopper/category signals and account prioritisation.
+2. **ANUA Competitive Position** — assortment, price architecture, merchandising visibility and evidence-backed charts.
+3. **Account Growth Proposal** — priority account plays, 90-day pilot, KPI scorecard, data request and execution risks.
+
+Korean explanations will be retained in the working research notes where they clarify analytical reasoning. The final PDF will remain English-first for a global sales audience.
