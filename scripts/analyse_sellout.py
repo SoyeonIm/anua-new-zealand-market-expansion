@@ -118,6 +118,17 @@ def main() -> int:
             in_stock_store_weeks = sum(r["in_stock_days"] for r in rows) / 7
             gross_profit = sum(r["net_sales_nzd"] - r["units_sold"] * r["unit_cost_nzd"] for r in rows)
             trade = sum(r["trade_spend_nzd"] for r in rows)
+            weekly_units: dict[str, float] = defaultdict(float)
+            for item in rows:
+                weekly_units[item["week_start"]] += item["units_sold"]
+            latest_stock: dict[tuple[str, str], tuple[str, float]] = {}
+            for item in rows:
+                stock_key = (item["store_id"], item["sku_id"])
+                current = latest_stock.get(stock_key)
+                if current is None or item["week_start"] > current[0]:
+                    latest_stock[stock_key] = (item["week_start"], item["closing_stock_units"])
+            latest_closing_stock = sum(value[1] for value in latest_stock.values())
+            average_weekly_units = mean(weekly_units.values()) if weekly_units else 0
             output.append({
                 **dict(zip(key_fields, key)),
                 "sell_out_units": round(units, 2),
@@ -126,7 +137,7 @@ def main() -> int:
                 "in_stock_store_weeks": round(in_stock_store_weeks, 2),
                 "units_per_in_stock_store_week": round(units / in_stock_store_weeks, 2) if in_stock_store_weeks else "",
                 "in_stock_rate": round(sum(r["in_stock_days"] for r in rows) / sum(r["ranged_days"] for r in rows), 4) if sum(r["ranged_days"] for r in rows) else "",
-                "weeks_of_cover": round(sum(r["closing_stock_units"] for r in rows) / (units / len(rows)), 2) if units and rows else "",
+                "weeks_of_cover": round(latest_closing_stock / average_weekly_units, 2) if average_weekly_units else "",
                 "promo_units": round(sum(r["units_sold"] for r in rows if r["promo_flag"] == "yes"), 2),
                 "promo_unit_share": round(sum(r["units_sold"] for r in rows if r["promo_flag"] == "yes") / units, 4) if units else "",
                 "gross_profit_before_trade_nzd": round(gross_profit, 2),
