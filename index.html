@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7fb">
+<title>ANUA | New Zealand Market Intelligence</title>
+<meta name="description" content="Evidence-led commercial intelligence on ANUA's New Zealand retail footprint, pricing and assortment.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<style>
+:root{--bg:#f5f6fa;--paper:#fff;--ink:#18243a;--muted:#718096;--line:#e6eaf1;--navy:#142642;--teal:#00a896;--blue:#4387f5;--violet:#8b6bd6;--coral:#f16c73;--amber:#eea34d;--green:#438c6c;--shadow:0 12px 34px rgba(25,43,70,.055);--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.55}
+a{color:inherit;text-decoration:none}.shell{max-width:1440px;margin:auto;padding:0 42px}
+.topbar{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(255,255,255,.88);position:sticky;top:0;z-index:20;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:12px;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.08em;color:var(--navy)}.brandmark{width:34px;height:34px;border-radius:11px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px}
+.nav{display:flex;gap:26px;color:#64748b;font-size:12px;font-weight:700}.nav a:hover{color:var(--teal)}.updated{font-size:11px;color:var(--muted)}
+main{padding:42px 0 80px}.eyebrow{color:var(--teal);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}h1{font:800 clamp(30px,4vw,48px)/1.12 Manrope,sans-serif;letter-spacing:-.045em;color:var(--navy);max-width:850px;margin:12px 0}
+.lede{font-size:15px;color:#65748a;max-width:760px;margin-bottom:26px}.hero{display:flex;justify-content:space-between;gap:32px;align-items:flex-end;margin-bottom:30px}.hero-note{min-width:210px;padding:16px 18px;background:#e8f5f2;border:1px solid #d5ece6;border-radius:14px;color:#286f67;font-size:12px}.hero-note strong{display:block;font-size:13px;margin-bottom:3px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 34px}.kpi{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:19px 21px;box-shadow:var(--shadow);min-height:112px}.kpi-label{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}.kpi-value{font:800 32px/1.15 Manrope,sans-serif;margin:8px 0 4px;color:var(--navy)}.kpi-foot{font-size:11px;color:var(--muted)}
+.section{margin:42px 0}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:16px}.section-head h2{font:800 22px Manrope,sans-serif;letter-spacing:-.025em;color:var(--navy);margin:5px 0 0}.section-head p{font-size:12px;color:var(--muted);margin:0;max-width:520px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 23px;box-shadow:var(--shadow);min-width:0}.panel.wide{grid-column:1/-1}.panel-title{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px}.panel-title h3{font:700 14px Manrope,sans-serif;margin:0;color:var(--navy)}.panel-title p{font-size:11px;color:var(--muted);margin:4px 0 0}.tag{font-size:10px;font-weight:800;color:#287b70;background:#e5f5f1;padding:5px 9px;border-radius:99px;white-space:nowrap}
+.chart-wrap{height:270px;position:relative}.chart-wrap.tall{height:340px}.chart-wrap.short{height:220px}
+.insight-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.insight{border-radius:14px;padding:16px 17px;background:#fff;border:1px solid var(--line)}.insight .num{font:800 19px Manrope;color:var(--teal);margin-bottom:4px}.insight strong{display:block;font-size:12px;color:var(--navy);margin-bottom:4px}.insight p{font-size:11px;color:var(--muted);margin:0}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.control{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink);font:600 12px 'DM Sans';outline:none}.control:focus{border-color:var(--teal)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px}table{border-collapse:collapse;width:100%;min-width:760px;background:#fff}th{font-size:10px;letter-spacing:.08em;text-transform:uppercase;text-align:left;background:#f8fafc;color:#718096;padding:13px 14px}td{padding:14px;border-top:1px solid var(--line);font-size:12px;vertical-align:top}tbody tr:hover{background:#fbfcff}.account-name{font-weight:700;color:var(--navy)}.sub{display:block;color:var(--muted);font-size:10px;margin-top:3px}.pill{display:inline-block;border-radius:99px;padding:4px 8px;font-size:10px;font-weight:800;white-space:nowrap}.p1{background:#e2f4ef;color:#087c6e}.p2{background:#e9f0ff;color:#326ac4}.p3{background:#fff1df;color:#a86415}.confirmed{background:#e2f4ef;color:#087c6e}.mentioned{background:#fff1df;color:#a86415}.notfound{background:#ffe8e9;color:#bb4d56}
+.callout{background:var(--navy);color:#fff;border-radius:18px;padding:25px 28px;display:grid;grid-template-columns:1.2fr 2fr;gap:28px;align-items:center}.callout h2{font:800 21px Manrope;margin:5px 0 8px}.callout p{font-size:12px;color:#c3cede;margin:0}.action-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.action{padding:13px;border:1px solid rgba(255,255,255,.17);border-radius:12px;background:rgba(255,255,255,.06)}.action b{font-size:11px;display:block;margin-bottom:5px}.action span{font-size:10px;color:#c3cede}
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.method article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px}.method h3{font:700 12px Manrope;color:var(--navy);margin:0 0 7px}.method p{font-size:11px;color:var(--muted);margin:0}
+.footer{border-top:1px solid var(--line);padding:23px 0;color:var(--muted);font-size:10px}.footer-inner{display:flex;justify-content:space-between;gap:20px}
+.loading,.error{padding:22px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--muted);font-size:12px}.error{color:#a33;background:#fff5f5}
+@media(max-width:900px){.shell{padding:0 22px}.nav{gap:14px}.hero{display:block}.hero-note{margin-top:18px}.kpis{grid-template-columns:repeat(2,1fr)}.callout{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+@media(max-width:600px){.shell{padding:0 15px}.topbar{height:60px}.nav{display:none}.updated{font-size:9px}.brand{font-size:11px}main{padding-top:28px}.lede{font-size:13px}.kpis{gap:9px}.kpi{padding:14px;min-height:100px}.kpi-value{font-size:27px}.kpi-label{font-size:9px}.section{margin:32px 0}.section-head{display:block}.section-head p{margin-top:7px}.panel{padding:17px 14px}.chart-wrap{height:250px}.chart-wrap.tall{height:310px}.insight-row,.method{grid-template-columns:1fr}.action-list{grid-template-columns:1fr}.callout{padding:20px}.footer-inner{display:block}.footer-inner span{display:block;margin-top:7px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+<a class="brand" href="#"><span class="brandmark">A</span><span>ANUA <span style="color:#94a3b8">/</span> NZ INTELLIGENCE</span></a>
+<nav class="nav"><a href="#accounts">ACCOUNTS</a><a href="#pricing">PRICING</a><a href="#sephora">SHOPPER SIGNALS</a><a href="#actions">NEXT MOVES</a></nav>
+<div class="updated">RESEARCH SNAPSHOT · 21 DEC 2026</div>
+</div></header>
+<main class="shell">
+<section class="hero"><div><div class="eyebrow">Commercial intelligence / New Zealand</div><h1>Where should ANUA<br>grow next in New Zealand?</h1><p class="lede">An evidence-led view of ANUA's current retail footprint, channel opportunities, price positioning and visible shopper signals — designed to turn public market data into practical account conversations.</p></div><aside class="hero-note"><strong>Research lens</strong>Existing account growth first. New account prospecting second. Every recommendation is tagged with the evidence still needed to validate it.</aside></section>
+<section class="kpis" id="kpis"><div class="kpi"><div class="kpi-label">Accounts reviewed</div><div class="kpi-value" id="kpiAccounts">—</div><div class="kpi-foot">Retailers and channel partners</div></div><div class="kpi"><div class="kpi-label">Confirmed online presence</div><div class="kpi-value" id="kpiConfirmed" style="color:var(--teal)">—</div><div class="kpi-foot">Public brand or product listings</div></div><div class="kpi"><div class="kpi-label">Require validation</div><div class="kpi-value" id="kpiVerify" style="color:var(--amber)">—</div><div class="kpi-foot">Mentioned in reviewed sources</div></div><div class="kpi"><div class="kpi-label">Priority 1 accounts</div><div class="kpi-value" id="kpiP1" style="color:var(--blue)">—</div><div class="kpi-foot">First research sequence</div></div></section>
+
+<section class="section" id="accounts"><div class="section-head"><div><div class="eyebrow">01 / Account landscape</div><h2>Understand the account portfolio</h2></div><p>Separate observed public presence from commercial attractiveness. Research priority indicates what to investigate first — it is not a validated sales ranking.</p></div>
+<div class="grid">
+<article class="panel"><div class="panel-title"><div><h3>Evidence confidence</h3><p>How strong is the public listing evidence?</p></div><span class="tag">7 accounts</span></div><div class="chart-wrap"><canvas id="evidenceChart"></canvas></div></article>
+<article class="panel"><div class="panel-title"><div><h3>Research priority by account</h3><p>P1 = investigate first · P3 = exploratory</p></div><span class="tag">Account sequence</span></div><div class="chart-wrap tall"><canvas id="priorityChart"></canvas></div></article>
+<article class="panel wide"><div class="panel-title"><div><h3>Account intelligence register</h3><p>Filter accounts to focus the commercial discussion.</p></div><div class="controls"><select class="control" id="priorityFilter"><option value="all">All priorities</option><option value="1">Priority 1</option><option value="2">Priority 2</option><option value="3">Priority 3</option></select><select class="control" id="evidenceFilter"><option value="all">All evidence</option><option value="confirmed">Confirmed</option><option value="mentioned">Mentioned — verify</option><option value="notfound">Not located</option></select></div></div><div class="table-wrap"><table><thead><tr><th>Account</th><th>Channel</th><th>Public evidence</th><th>Priority</th><th>Next commercial question</th></tr></thead><tbody id="accountRows"><tr><td colspan="5" class="loading">Loading account data…</td></tr></tbody></table></div></article>
+</div>
+<div class="insight-row"><div class="insight"><div class="num" id="insightExisting">—</div><strong>Existing listed accounts</strong><p>Start by improving the productivity of accounts where ANUA already appears online.</p></div><div class="insight"><div class="num">P1</div><strong>Validate sell-out, not just listings</strong><p>Request store coverage, SKU-level sales, stock availability and traffic-to-conversion data.</p></div><div class="insight"><div class="num">P2–P3</div><strong>Qualify route to market</strong><p>Confirm distributor relationships, active ranging and buyer access before prospecting.</p></div></div>
+</section>
+
+<section class="section" id="pricing"><div class="section-head"><div><div class="eyebrow">02 / Price architecture</div><h2>Is ANUA priced consistently across retailers?</h2></div><p>Compare the same product and pack size only. Select a SKU to inspect the observed retailer price spread without mixing variants.</p></div>
+<div class="grid"><article class="panel wide"><div class="panel-title"><div><h3>Like-for-like ANUA retail prices</h3><p>Each point is one observed retailer listing for the selected exact product and size.</p></div><select class="control" id="skuFilter"><option value="all">All comparable SKUs</option></select></div><div class="chart-wrap tall"><canvas id="priceChart"></canvas></div></article></div>
+<div class="insight-row"><div class="insight"><div class="num" id="priceSkuCount">—</div><strong>Comparable SKU groups</strong><p>Only products with the same captured name and pack size at two or more retailers.</p></div><div class="insight"><div class="num" id="priceSpread">—</div><strong>Largest observed price spread</strong><p>Maximum minus minimum displayed price within an exact-match group.</p></div><div class="insight"><div class="num">Check first</div><strong>Promotion and supply terms</strong><p>Listed prices alone do not reveal wholesale margin, promotion funding or landed cost.</p></div></div>
+</section>
+
+<section class="section" id="sephora"><div class="section-head"><div><div class="eyebrow">03 / Shopper & assortment signals</div><h2>What is visible in the Sephora NZ product sample?</h2></div><p>Use public review counts and ratings as visibility and engagement signals — never as a substitute for sales or market share.</p></div>
+<div class="grid"><article class="panel"><div class="panel-title"><div><h3>Price × displayed rating</h3><p>Bubble size represents visible review count.</p></div><span class="tag">Captured listings</span></div><div class="chart-wrap tall"><canvas id="bubbleChart"></canvas></div></article><article class="panel"><div class="panel-title"><div><h3>Assortment by category</h3><p>Distinct captured products by brand and category.</p></div><span class="tag">Product count</span></div><div class="chart-wrap tall"><canvas id="assortmentChart"></canvas></div></article><article class="panel wide"><div class="panel-title"><div><h3>ANUA product signals</h3><p>Visible ratings and review counts in the captured Sephora NZ sample.</p></div></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Listed price</th><th>Rating</th><th>Reviews</th><th>Interpretation</th></tr></thead><tbody id="productRows"><tr><td colspan="6">Loading product data…</td></tr></tbody></table></div></article></div>
+</section>
+
+<section class="section" id="actions"><div class="callout"><div><div class="eyebrow" style="color:#64d6c5">04 / Commercial next moves</div><h2>Turn market signals into account conversations.</h2><p>Use the evidence to ask sharper questions, then replace assumptions with retailer-provided performance data.</p></div><div class="action-list"><div class="action"><b>01 · Chemist Warehouse / Ultra Beauty</b><span>Request SKU sell-out, store distribution, stock and 13-/52-week trends.</span></div><div class="action"><b>02 · Farmers & Sephora</b><span>Review PDP traffic, conversion, hero-SKU performance and promotional calendar.</span></div><div class="action"><b>03 · Specialist K-beauty</b><span>Validate active assortment, supply route, store reach and buyer access.</span></div></div></div></section>
+
+<section class="section"><div class="section-head"><div><div class="eyebrow">Methodology</div><h2>How to read this dashboard</h2></div></div><div class="method"><article><h3>Evidence, not assumption</h3><p>Public brand pages and product listings indicate online presence. They do not prove physical-store ranging, stock depth, sell-out or distribution rights.</p></article><article><h3>Comparable prices only</h3><p>Price comparisons require the same product and pack size. Multi-size entry prices and uncertain formula matches are excluded from like-for-like comparisons.</p></article><article><h3>Signals, not market share</h3><p>Displayed reviews and ratings are retailer-page signals. Captured samples are not complete retailer assortments and do not measure sales or market share.</p></article></div></section>
+<div id="loadError" aria-live="polite"></div>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>Independent portfolio research · Not affiliated with or endorsed by ANUA.</span><span>Snapshot: 21 December 2026 · Sources and limitations documented in repository research files.</span></div></footer>
+<script>
+const COLORS={teal:'#00a896',blue:'#4387f5',violet:'#8b6bd6',coral:'#f16c73',amber:'#eea34d',green:'#438c6c',pink:'#d65db1',navy:'#142642',muted:'#718096',grid:'#e9edf3'};
+const money=v=>'NZ$'+Number(v).toFixed(2);
+const parseCSV=async path=>{const res=await fetch(path);if(!res.ok)throw new Error('Could not load '+path+' ('+res.status+')');return Papa.parse(await res.text(),{header:true,skipEmptyLines:true,dynamicTyping:false}).data};
+const evidenceType=s=>{const v=String(s).toLowerCase();if(v.startsWith('confirmed'))return 'confirmed';if(v.includes('named')||v.includes('included')||v.includes('mention'))return 'mentioned';return 'notfound'};
+const statusLabel=s=>({confirmed:'Confirmed online',mentioned:'Mentioned — verify',notfound:'Not located'})[s];
+const statusClass=s=>({confirmed:'confirmed',mentioned:'mentioned',notfound:'notfound'})[s];
+const priorityClass=p=>'p'+p;
+const chartDefaults={responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{usePointStyle:true,boxWidth:8,boxHeight:8,color:'#64748b',font:{family:'DM Sans',size:10},padding:15}},tooltip:{backgroundColor:'#142642',padding:11,titleFont:{family:'DM Sans',weight:'700'},bodyFont:{family:'DM Sans'}}},scales:{x:{grid:{color:COLORS.grid},ticks:{color:COLORS.muted,font:{size:10}}},y:{grid:{display:false},ticks:{color:COLORS.muted,font:{size:10}}}}};
+let accounts=[],prices=[],products=[],charts={};
+function draw(id,type,data,options={}){if(charts[id])charts[id].destroy();const ctx=document.getElementById(id);charts[id]=new Chart(ctx,{type,data,options:{...chartDefaults,...options}});return charts[id]}
+function renderAccounts(){
+ accounts.forEach(a=>{a.priority=Number(a.priority_for_research);a.status=evidenceType(a.anua_presence_evidence)});
+ const confirmed=accounts.filter(a=>a.status==='confirmed').length,mentioned=accounts.filter(a=>a.status==='mentioned').length,notfound=accounts.filter(a=>a.status==='notfound').length;
+ document.getElementById('kpiAccounts').textContent=accounts.length;
+ document.getElementById('kpiConfirmed').textContent=confirmed;
+ document.getElementById('kpiVerify').textContent=mentioned+notfound;
+ document.getElementById('kpiP1').textContent=accounts.filter(a=>a.priority===1).length;
+ document.getElementById('insightExisting').textContent=confirmed+' / '+accounts.length;
+ draw('evidenceChart','doughnut',{labels:['Confirmed online','Mentioned — verify','Not located'],datasets:[{data:[confirmed,mentioned,notfound],backgroundColor:[COLORS.teal,COLORS.amber,COLORS.coral],borderColor:'#fff',borderWidth:4,hoverOffset:7}]},{cutout:'68%',plugins:{legend:{position:'bottom'},tooltip:chartDefaults.plugins.tooltip}});
+ const sorted=[...accounts].sort((a,b)=>a.priority-b.priority||a.account.localeCompare(b.account));
+ draw('priorityChart','bar',{labels:sorted.map(a=>a.account.replace(' NZ / Ultra Beauty','').replace(' NZ','')),datasets:[{data:sorted.map(a=>a.priority),backgroundColor:sorted.map(a=>a.priority===1?COLORS.teal:a.priority===2?COLORS.blue:COLORS.amber),borderRadius:7,barThickness:15}]},{indexAxis:'y',plugins:{legend:{display:false},tooltip:chartDefaults.plugins.tooltip},scales:{x:{min:0,max:3,ticks:{stepSize:1,callback:v=>v===0?'':('P'+v)},grid:{color:COLORS.grid}},y:{grid:{display:false},ticks:{font:{size:10},color:'#536277'}}}});
+ renderAccountTable();
+}
+function renderAccountTable(){
+ const pf=document.getElementById('priorityFilter').value,ef=document.getElementById('evidenceFilter').value;
+ const rows=accounts.filter(a=>(pf==='all'||String(a.priority)===pf)&&(ef==='all'||a.status===ef));
+ document.getElementById('accountRows').innerHTML=rows.map(a=>'<tr><td><span class="account-name">'+a.account+'</span><span class="sub">'+a.commercial_role+'</span></td><td>'+a.channel_type+'</td><td><span class="pill '+statusClass(a.status)+'">'+statusLabel(a.status)+'</span><span class="sub">'+a.observed_signal+'</span></td><td><span class="pill '+priorityClass(a.priority)+'">P'+a.priority+'</span></td><td>'+a.next_validation+'</td></tr>').join('')||'<tr><td colspan="5">No accounts match these filters.</td></tr>';
+}
+function renderPrices(){
+ prices=prices.map(p=>({...p,price:Number(p.price_nzd)})).filter(p=>p.brand==='ANUA'&&p.size&&Number.isFinite(p.price));
+ const groups={};prices.forEach(p=>{const k=p.product+' ('+p.size+')';(groups[k]??=[]).push(p)});
+ const valid=Object.entries(groups).filter(([k,v])=>new Set(v.map(x=>x.retailer)).size>=2);
+ const select=document.getElementById('skuFilter');select.innerHTML='<option value="all">All comparable SKUs</option>'+valid.map(([k])=>'<option value="'+k.replaceAll('"','&quot;')+'">'+k+'</option>').join('');
+ document.getElementById('priceSkuCount').textContent=valid.length;
+ const spreads=valid.map(([k,v])=>Math.max(...v.map(x=>x.price))-Math.min(...v.map(x=>x.price)));
+ document.getElementById('priceSpread').textContent=spreads.length?money(Math.max(...spreads)):'—';
+ renderPriceChart();
+}
+function renderPriceChart(){
+ const chosen=document.getElementById('skuFilter').value;
+ const data=prices.filter(p=>chosen==='all'||(p.product+' ('+p.size+')')===chosen);
+ const retailers=[...new Set(data.map(p=>p.retailer))],palette=[COLORS.teal,COLORS.blue,COLORS.violet,COLORS.coral,COLORS.amber,COLORS.green,COLORS.pink];
+ const labels=[...new Set(data.map(p=>p.product+' ('+p.size+')'))];
+ const sets=retailers.map((r,i)=>({label:r,data:data.filter(p=>p.retailer===r).map(p=>({x:p.price,y:p.product+' ('+p.size+')',product:p.product,size:p.size,retailer:r,price:p.price,source:p.source_id})),backgroundColor:palette[i%palette.length],pointRadius:8,pointHoverRadius:11}));
+ draw('priceChart','scatter',{datasets:sets},{plugins:{legend:{position:'bottom'},tooltip:{...chartDefaults.plugins.tooltip,callbacks:{label:c=>c.raw.retailer+': '+money(c.raw.price),afterLabel:c=>c.raw.product+' · '+c.raw.size+' · '+c.raw.source}}},scales:{x:{title:{display:true,text:'Observed retail price (NZD)',color:COLORS.muted},grid:{color:COLORS.grid},ticks:{callback:v=>'$'+v}},y:{type:'category',labels:labels,offset:true,grid:{display:false},ticks:{font:{size:10}}}}});
+}
+function renderProducts(){
+ const anua=products.filter(p=>p.brand==='ANUA');
+ document.getElementById('productRows').innerHTML=anua.map(p=>'<tr><td><span class="account-name">'+p.product+'</span></td><td>'+p.category+'</td><td>'+money(p.price_nzd)+'</td><td>'+(p.rating||'—')+'</td><td>'+Number(p.review_count||0).toLocaleString()+'</td><td><span class="sub">'+p.comparability+'</span></td></tr>').join('');
+ const brands=[...new Set(products.map(p=>p.brand))],palette=[COLORS.teal,COLORS.blue,COLORS.violet,COLORS.coral,COLORS.amber,COLORS.green];
+ draw('bubbleChart','bubble',{datasets:brands.map((b,i)=>({label:b,data:products.filter(p=>p.brand===b&&p.price_nzd&&p.rating).map(p=>({x:Number(p.price_nzd),y:Number(p.rating),r:Math.max(5,Math.sqrt(Number(p.review_count||1))*1.25),product:p.product,reviews:Number(p.review_count||0)})),backgroundColor:palette[i%palette.length]+'bb',borderColor:palette[i%palette.length],borderWidth:1}))},{plugins:{legend:{position:'bottom'},tooltip:{...chartDefaults.plugins.tooltip,callbacks:{label:c=>c.dataset.label+' · '+c.raw.product,afterLabel:c=>money(c.raw.x)+' · '+c.raw.y+'/5 · '+c.raw.reviews+' reviews'}}},scales:{x:{title:{display:true,text:'Listed price (NZD)'},grid:{color:COLORS.grid}},y:{min:3.5,max:5.05,title:{display:true,text:'Displayed rating / 5'},grid:{color:COLORS.grid}}}});
+ const cats=[...new Set(products.map(p=>p.category))],brandCounts=brands.map((b,i)=>({label:b,backgroundColor:palette[i%palette.length],data:cats.map(cat=>new Set(products.filter(p=>p.brand===b&&p.category===cat).map(p=>p.product)).size)}));
+ draw('assortmentChart','bar',{labels:cats,datasets:brandCounts},{plugins:{legend:{position:'bottom'}},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{precision:0},title:{display:true,text:'Captured distinct products'}}}});
+}
+async function init(){try{[accounts,prices,products]=await Promise.all([parseCSV('data/nz_account_landscape.csv'),parseCSV('data/nz_competitor_price_snapshot.csv'),parseCSV('data/sephora_nz_competitive_snapshot.csv')]);renderAccounts();renderPrices();renderProducts();document.getElementById('priorityFilter').addEventListener('change',renderAccountTable);document.getElementById('evidenceFilter').addEventListener('change',renderAccountTable);document.getElementById('skuFilter').addEventListener('change',renderPriceChart)}catch(e){document.getElementById('loadError').innerHTML='<div class="error">Dashboard data could not be loaded. Open this page through GitHub Pages or a local web server (not by double-clicking the HTML file). Details: '+e.message+'</div>';console.error(e)}}
+init();
+</script>
+</body></html>
