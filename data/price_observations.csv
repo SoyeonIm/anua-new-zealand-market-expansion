@@ -1,0 +1,16 @@
+observation_date,brand,product,size,retailer,regular_price_nzd,sale_price_nzd,displayed_price_nzd,category,source_id,notes
+2026-12-21,ANUA,Heartleaf Quercetinol Pore Deep Cleansing Foam,150ml,K-Beauty Shop NZ,29.99,25.99,25.99,Cleanser,S008,Sale price displayed
+2026-12-21,ANUA,Heartleaf Pore Control Cleansing Oil,200ml,K-Beauty Shop NZ,,,38.99,Cleansing oil,S008,Displayed price
+2026-12-21,ANUA,Azelaic Acid 10 Hyaluron Redness Soothing Serum,30ml,K-Beauty Shop NZ,,,43.99,Serum,S008,Displayed price
+2026-12-21,ANUA,Heartleaf 77% Soothing Toner,250ml,K-Beauty Shop NZ,,,39.99,Toner,S008,Displayed price
+2026-12-21,Beauty of Joseon,Relief Sun Rice + Probiotics,50ml,K-Beauty Shop NZ,,,31.99,Sunscreen,S008,Displayed price
+2026-12-21,SKIN1004,Madagascar Centella Hyalu-Cica Water-Fit Sun Serum,50ml,K-Beauty Shop NZ,,,32.99,Sunscreen,S008,Displayed price
+2026-12-21,COSRX,Advanced Snail 96 Mucin Power Essence,100ml,K-Beauty Shop NZ,,,28.99,Essence,S008,Displayed price
+2026-12-21,Beauty of Joseon,Glow Serum,,Sihaa Skin,,,24.00,Serum,S009,Size not shown in captured listing
+2026-12-21,COSRX,Advanced Snail 96 Mucin Power Essence,100ml,Sihaa Skin,,,25.00,Essence,S009,Displayed price
+2026-12-21,ANUA,Azelaic Acid 10 Hyaluron Redness Soothing Serum,30ml,Sihaa Skin,45.00,33.00,33.00,Serum,S009,Sale price; regular price shown struck through
+2026-12-21,ANUA,Niacinamide 10% + TXA 4% Serum,30ml,Sihaa Skin,,,35.00,Serum,S009,Displayed price
+2026-12-21,SKIN1004,Madagascar Centella Tea-Trica Relief Ampoule,,Sihaa Skin,,,35.00,Ampoule,S009,Size not shown
+2026-12-21,ANUA,Heartleaf Quercetinol Pore Deep Cleansing Foam,150ml,Da Beauty Fashion NZ,,,32.00,Cleanser,S010,Displayed price
+2026-12-21,Beauty of Joseon,Relief Sun Rice + Niacinamide SPF50+ PA++++,50g,Da Beauty Fashion NZ,,,32.00,Sunscreen,S010,Displayed price
+2026-12-21,SKIN1004,Madagascar Centella Hyalu-Cica Water-Fit Sun Serum,50ml,Da Beauty Fashion NZ,,,34.00,Sunscreen,S010,Displayed price
