@@ -1,0 +1,10 @@
+observation_date,retailer,brand,product,size,category,displayed_price_nzd,reference_price_nzd,rating,review_count,availability,source_id,notes
+2026-12-21,Chemist Warehouse / Ultra Beauty,ANUA,Azelaic Acid 10 Hyaluron Redness Soothing Serum,30ml,Serum,34.99,45.00,,,Listed,S019,Why Pay reference price shown
+2026-12-21,Chemist Warehouse / Ultra Beauty,ANUA,Niacinamide 10 TXA 4 Serum,30ml,Serum,39.99,45.00,,,Listed,S019,Why Pay reference price shown
+2026-12-21,Chemist Warehouse / Ultra Beauty,ANUA,Heartleaf Quercetinol Cleansing Foam,150ml,Cleanser,25.99,29.00,,,Listed,S019,Why Pay reference price shown
+2026-12-21,Chemist Warehouse / Ultra Beauty,ANUA,PDRN Hyaluronic Acid Hydrating Capsule Mist,100ml,Facial mist,44.99,50.00,,,Listed,S019,Why Pay reference price shown
+2026-12-21,Sephora NZ,ANUA,Azelaic Acid 10 Hyaluron Redness Soothing Serum,,Serum,23.00,,4.7,101,Listed,S020,Two sizes shown; entry price
+2026-12-21,Sephora NZ,ANUA,PDRN Hyaluronic Acid Hydrating Capsule Mist,,Facial mist,54.00,,4.7,155,Listed,S020,Two sizes shown; entry price
+2026-12-21,Sephora NZ,ANUA,Heartleaf Quercetinol Pore Deep Cleansing Foam,,Cleanser,32.00,,4.6,38,Listed,S020,Size not established in capture
+2026-12-21,Sephora NZ,ANUA,Niacinamide 10 TXA 3 Serum,,Serum,52.00,,4.5,88,Listed,S020,Formula naming differs; verify SKU
+2026-12-21,Sephora NZ,ANUA,Heartleaf 77 Soothing Toner,,Toner,49.00,,4.0,12,Listed,S020,Size not established in capture
