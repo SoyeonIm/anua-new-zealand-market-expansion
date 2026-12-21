@@ -121,3 +121,6 @@ The project will conclude with a concise three-page English commercial report:
 3. **Account Growth Proposal** — priority account plays, 90-day pilot, KPI scorecard, data request and execution risks.
 
 Korean explanations will be retained in the working research notes where they clarify analytical reasoning. The final PDF will remain English-first for a global sales audience.
+
+- **NZ Account Landscape & Expansion Priorities** — distinguishes existing ANUA retail accounts from prospects, incorporates the Frostbland distributor route-to-market signal, and prioritises account diligence. See `strategy/18_nz_account_landscape_expansion_priorities.md`.
+- **Reproducible account visualisation** — run `python scripts/account_landscape.py` to generate `visuals/generated/nz_account_landscape.png` and `outputs/nz_account_landscape_summary.csv`.
