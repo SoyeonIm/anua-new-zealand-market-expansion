@@ -91,3 +91,6 @@ The project is organised around the job's commercial outputs: prospective accoun
 
 - **New Zealand Channel Landscape & Account Growth** — channel roles, account-specific growth hypotheses, diligence questions and a proposed 90-day pilot. See `strategy/14_nz_channel_landscape_account_growth.md`.
 - **Visual Storytelling System** — chart inventory, visual standards, decision diagrams and image-use policy. See `strategy/visual_storytelling_system.md`.
+
+- **Sephora NZ Assortment & Shopper Signals** — public product-page rating/review footprint and merchandising placements translated into account questions and a proposed test. See `strategy/15_sephora_nz_assortment_shopper_signals.md`.
+- **Visual assets** — original SVG chart and interpretation notes in `visuals/`.
