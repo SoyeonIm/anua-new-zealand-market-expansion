@@ -119,7 +119,7 @@ Do not treat:
 
 ## 4. Visual storytelling standard
 
-Every chart in the final portfolio should have:
+Every chart in the final report should have:
 1. A takeaway headline, not just a chart title.
 2. A clear metric definition and unit.
 3. A visible time window and source.

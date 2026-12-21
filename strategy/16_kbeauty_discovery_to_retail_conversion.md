@@ -126,20 +126,6 @@ Guardrails:
 5. Confirm claims, assets, stock and operational readiness before launch.
 6. Review results jointly and decide scale, revise or stop.
 
-## 8. Korean 해설 — 이 인사이트가 왜 영업에 중요한가?
-
-뉴질랜드 소비자가 K-Beauty를 싫어해서 구매하지 않는다고 단정할 근거는 없어. 오히려 제품의 텍스처나 다양한 피부 고민별 제품 구성에는 매력을 느끼지만, 선택지가 너무 많고 제품명이 낯설어 처음 접근할 때 어려움을 느낄 수 있다는 정성적 신호가 있어.
-
-여기서 영업 기회가 생겨.
-
-단순히 ANUA 상품을 더 많이 입점시키자고 제안하는 대신, 리테일러에게 다음과 같이 제안할 수 있어.
-
-“처음 K-Beauty를 접하는 고객이 자신의 피부 고민에 맞는 ANUA 제품을 더 쉽게 발견하도록 구매 동선과 상품 설명을 개선해보자.”
-
-이건 브랜드 마케팅뿐 아니라 리테일러의 카테고리 전환율과 고객 경험에도 연결되는 제안이야.
-
-다만 지금 확보한 근거는 기사와 공개 상품 페이지이므로, 실제 고객 행동으로 확인된 결과처럼 표현하면 안 돼. 리테일러의 검색·클릭·장바구니·구매 데이터를 받아 검증해야 해.
-
 ## 9. Evidence gaps
 
 - No representative NZ shopper survey collected.

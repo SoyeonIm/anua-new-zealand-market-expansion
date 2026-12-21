@@ -81,7 +81,7 @@ K-Beauty Shop NZ has a dedicated ANUA collection (S014). Kiss & Makeup names ANU
 2. **Priority 2 — specialist accounts with current ANUA signals:** W Cosmetics and K-Beauty Shop NZ. Validate supply route, store coverage and sell-out.
 3. **Priority 3 — new account prospects / validate:** HIKOCO and Kiss & Makeup. Confirm whether the opportunity is genuinely incremental.
 
-Priority reflects the order in which this portfolio research should investigate accounts, not estimated revenue potential.
+Priority reflects the recommended research sequence, not estimated revenue potential.
 
 ## 5. Account data request template
 
@@ -94,14 +94,6 @@ For each account, request:
 - Store-level sell-out where available
 - Marketing exposure, sampling and staff training activity
 - Returns, customer feedback and repeat purchase indicators
-
-## 6. Korean 해설 — 이번 분석의 핵심
-
-가장 중요한 발견은 뉴질랜드에서 ANUA를 새롭게 수입해 줄 회사를 무작정 찾는 게 아니라, 이미 존재하는 유통 구조 안에서 어떤 리테일 계정을 더 성장시킬 수 있는지 봐야 한다는 점이야.
-
-Frostbland가 호주와 뉴질랜드 공식 유통 파트너라고 발표했기 때문에, 실제 지원 업무에서는 기존 유통 파트너와 거래처 간 역할을 확인하는 게 중요해. 이 사실만으로 모든 뉴질랜드 매장이 Frostbland를 통해 공급된다고 단정해서는 안 돼.
-
-또 Chemist Warehouse, Farmers, Sephora는 이미 ANUA의 온라인 또는 카테고리 노출 근거가 있어. 이 세 곳은 신규 입점 제안보다 SKU별 판매, 재고, 프로모션, 전환율을 개선하는 Account Growth 관점으로 접근하는 것이 더 설득력 있어.
 
 ## 7. Evidence gaps
 

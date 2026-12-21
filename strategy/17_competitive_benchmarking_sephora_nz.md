@@ -61,12 +61,6 @@ Request the latest 13 weeks and 52 weeks where available:
 - Returns and customer service reasons
 - Store-level distribution and store sell-out, if applicable
 
-## 6. Korean 해설 — 데이터사이언스 관점의 주의점
-
-이번 비교에서 단순히 브랜드별 리뷰 수를 합산해 '브랜드 인기 순위'라고 말하면 안 돼. 브랜드마다 등록 기간, SKU 개수, 제품 페이지 방문자 수가 다르기 때문이야. 그래서 이 값은 **Visible Review Footprint(관측 가능한 리뷰 규모)**라고 부르는 게 정확해.
-
-가격도 마찬가지야. 용량과 제품 성분, 프로모션 여부가 다르므로 가격이 낮다고 경쟁력이 높다고 결론 내릴 수 없어. 다음 단계에서는 가격을 ml/g당 단가로 정규화하고, 제품 유형과 용량이 유사한 제품끼리만 비교해야 해.
-
 ## 7. Next analytical iteration
 
 1. Collect pack size and calculate NZD per 100ml / 100g.

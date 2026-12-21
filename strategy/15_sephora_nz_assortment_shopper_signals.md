@@ -81,16 +81,6 @@ For Sephora, the next best step is not an unsupported request for more shelf spa
 
 The experiment requires Sephora partner data and retailer approval. No uplift is assumed.
 
-## 6. Korean explanation — 왜 이 분석이 중요한가?
-
-여기서 중요한 건 리뷰 점수가 높은 제품을 무조건 많이 팔리는 제품이라고 판단하지 않는 거야.
-
-리뷰 수는 고객의 관심과 제품 경험이 축적된 정도를 보여주는 간접 신호일 뿐이야. 실제 영업에서는 판매량, 재고, 전환율과 함께 확인해야 해.
-
-또한 Sephora의 상품 페이지뿐 아니라 K-Beauty 기획전, 위시리스트, 신상품 페이지에 ANUA가 등장한다는 점이 중요해. 이는 브랜드가 고객에게 발견되는 경로가 여러 개라는 뜻이야.
-
-글로벌 어카운트 담당자라면 단순히 입점 여부를 확인하는 데서 멈추지 않고, **어떤 노출 지면이 실제 구매로 이어지는지**를 파트너와 함께 검증해야 해.
-
 ## Sources
 
 - S046: Sephora NZ ANUA collection

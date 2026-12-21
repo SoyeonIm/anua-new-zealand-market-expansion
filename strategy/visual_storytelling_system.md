@@ -115,7 +115,7 @@ Use:
 4. Small annotated screenshots for localization audits, with source URL and capture date.
 5. A restrained number of product/lifestyle images to establish context.
 
-Do not use AI-generated product packshots as if they were authentic ANUA products. Do not use unlicensed retailer screenshots as commercial evidence. For public portfolio publication, prefer links, original diagrams and properly attributed/permission-cleared imagery.
+Do not use unlicensed retailer screenshots as commercial evidence. For external use, prefer links, original diagrams and properly attributed or permission-cleared imagery.
 
 ## Build order
 

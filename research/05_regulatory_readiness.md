@@ -38,5 +38,3 @@
 | Cosmetic rules and ingredient restrictions | EPA / applicable regulations | Pending | | Open |
 | Importer and customs requirements | NZ Customs | Pending | | Open |
 | Claims and advertising obligations | Commerce Commission / Consumer Protection | Pending | | Open |
-
-**Disclaimer:** This is a research checklist, not legal, customs, regulatory or product-safety advice. Obtain qualified advice and confirm current rules before launch.
