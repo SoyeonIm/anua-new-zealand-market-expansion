@@ -1,0 +1,8 @@
+metric,formula,required_fields,notes
+Brand net revenue per unit,Invoice price to distributor or retailer less discounts,Invoice price; discounts; rebates,Use contract definition and exclude GST consistently
+Landed cost per unit,Product cost + freight + insurance + duty + brokerage,FOB/EXW cost; freight; insurance; customs entry; duty; brokerage,Import duty and GST treatment to be confirmed with customs/finance
+Brand contribution per unit,Brand net revenue - brand-borne costs,Net revenue; COGS; landed cost; trade spend; returns; activation,Do not assume all costs borne by brand; allocate per contract
+Retailer gross margin,(Retail net sales - retailer cost) / retail net sales,Retail net sales; retailer cost,Actual retailer terms required
+Promo effective price,Total amount paid / units in qualifying basket,Ticket price; discount rule; basket quantity,Separate single-unit and multi-buy customer economics
+Sell-through velocity,Units sold / in-stock store-weeks,Weekly store-SKU units; in-stock days,Use store-weeks not store count when stock-outs occur
+Incremental contribution,Incremental net sales - incremental variable costs,Control/treatment; COGS; trade; marketing; returns,Use controlled pilot where feasible
