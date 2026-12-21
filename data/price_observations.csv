@@ -14,3 +14,9 @@ observation_date,brand,product,size,retailer,regular_price_nzd,sale_price_nzd,di
 2026-12-21,ANUA,Heartleaf Quercetinol Pore Deep Cleansing Foam,150ml,Da Beauty Fashion NZ,,,32.00,Cleanser,S010,Displayed price
 2026-12-21,Beauty of Joseon,Relief Sun Rice + Niacinamide SPF50+ PA++++,50g,Da Beauty Fashion NZ,,,32.00,Sunscreen,S010,Displayed price
 2026-12-21,SKIN1004,Madagascar Centella Hyalu-Cica Water-Fit Sun Serum,50ml,Da Beauty Fashion NZ,,,34.00,Sunscreen,S010,Displayed price
+2026-12-21,ANUA,Azelaic Acid 10 Hyaluron Redness Soothing Serum,30ml,W Cosmetics NZ,46.00,,46.00,Serum,S017,Displayed price
+2026-12-21,ANUA,Niacinamide 10% + TXA Serum,30ml,W Cosmetics NZ,43.00,,43.00,Serum,S017,Displayed price
+2026-12-21,ANUA,Rice 70 Glow Milky Toner,150ml,W Cosmetics NZ,29.00,,29.00,Toner,S017,Displayed price
+2026-12-21,ANUA,Heartleaf Quercetinol Pore Deep Cleansing Foam,,Sephora NZ,32.00,,32.00,Cleanser,S016,Size not explicit in captured listing; exclude from strict size-matched comparison
+2026-12-21,ANUA,Heartleaf 77 Soothing Toner,,Sephora NZ,49.00,,49.00,Toner,S016,Size not explicit in captured listing; exclude from strict size-matched comparison
+2026-12-21,ANUA,PDRN Hyaluronic Acid Hydrating Capsule Mist,,Sephora NZ,54.00,,54.00,Facial mist,S016,Multiple sizes shown; exclude from strict size-matched comparison
