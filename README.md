@@ -97,6 +97,31 @@ The project is organised around the job's commercial outputs: prospective accoun
 
 - **K-Beauty Discovery to Retail Conversion** — translates qualitative NZ shopper signals into a two-layer discovery experience and a retailer-test proposal. See `strategy/16_kbeauty_discovery_to_retail_conversion.md` and `visuals/nz_kbeauty_discovery_to_conversion.svg`.
 
+
+## Account & retail analytics dashboard
+
+Run from the repository root:
+
+```bash
+python scripts/account_landscape.py
+```
+
+Generated visuals:
+- `visuals/generated/nz_account_intelligence_dashboard.png` — account evidence, research priority and next commercial question.
+- `visuals/generated/nz_anua_exact_sku_price_comparison.png` — observed retail price range for matching ANUA product and pack-size combinations.
+- `visuals/generated/nz_sephora_review_visibility.png` — displayed review footprint in the captured Sephora NZ sample.
+
+Supporting outputs:
+- `outputs/nz_account_evidence_summary.csv`
+- `outputs/nz_anua_exact_sku_price_summary.csv`
+- `outputs/nz_sephora_brand_review_summary.csv`
+
+Interpretation guardrails:
+- Account priority is a research sequence, not a validated revenue opportunity ranking.
+- A public product listing does not establish physical-store ranging, sell-out, market share or distributor rights.
+- Price comparisons exclude products with missing pack sizes and multi-size entry prices.
+- Displayed review counts are descriptive retailer-page signals, not sales or market share.
+
 ## Reproducible analysis
 
 Run the competitive benchmark from the repository root:
