@@ -27,6 +27,10 @@ The [New Zealand Growth Plan](growth-plan.html) translates competitor operating 
 
 The [NZ Account Development plan](account-development.html) sets account priorities, distributor-route diligence, retailer data requirements and the next commercial actions.
 
+## Sell-out analytics
+
+The [Sell-out Performance model](sellout-performance.html) defines the partner data grain, KPI formulas, validation rules and reusable Python analysis. The intake template is intentionally blank until partner data is supplied; public listing and review signals are not treated as sales.
+
 ## Interactive dashboard
 
 The [New Zealand Market Intelligence dashboard](index.html) brings the account, pricing and Sephora assortment analysis into one responsive view.
