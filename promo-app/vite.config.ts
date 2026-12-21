@@ -1,0 +1,2 @@
+import { defineConfig } from 'vite'; import react from '@vitejs/plugin-react';
+export default defineConfig({ plugins:[react()], base:'/anua-new-zealand-market-expansion/promo-dashboard/', build:{outDir:'../promo-dashboard',emptyOutDir:true} });
