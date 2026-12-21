@@ -154,14 +154,17 @@ clean_axes(ax3)
 # Chart D: account evidence map with priority color and evidence symbol.
 ax4 = fig.add_axes([.53, .12, .41, .27])
 status_y = {"Confirmed online listing": 3, "Mentioned — verify": 2, "Not located in reviewed source": 1}
-for _, row in accounts.iterrows():
+for i, row in enumerate(accounts.itertuples(index=False)):
     xx = int(row.priority_for_research)
     yy = status_y[row.evidence_status]
+    # Small deterministic jitter keeps accounts with the same scores visible.
+    xx_plot = xx + ((i % 3) - 1) * .13
+    yy_plot = yy + (((i // 3) % 3) - 1) * .10
     color = {1:C["teal"], 2:C["blue"], 3:C["orange"]}[xx]
-    ax4.scatter(xx, yy, s=170, color=color, edgecolor=C["white"], linewidth=1.5, alpha=.95)
+    ax4.scatter(xx_plot, yy_plot, s=155, color=color, edgecolor=C["white"], linewidth=1.5, alpha=.95)
     short = row.account.replace(" NZ / Ultra Beauty", "").replace(" NZ", "")
-    ax4.annotate(short, (xx, yy), xytext=(5, 6), textcoords="offset points",
-                 fontsize=6.7, color=C["ink"])
+    ax4.annotate(short, (xx_plot, yy_plot), xytext=(5, 5), textcoords="offset points",
+                 fontsize=6.2, color=C["ink"])
 ax4.set_xlim(.5, 3.7); ax4.set_ylim(.5, 3.55)
 ax4.set_xticks([1,2,3], ["P1", "P2", "P3"])
 ax4.set_yticks([1,2,3], ["Not located", "Verify", "Confirmed"])
