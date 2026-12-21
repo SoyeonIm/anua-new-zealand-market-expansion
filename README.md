@@ -98,7 +98,8 @@ The project is organised around the job's commercial outputs: prospective accoun
 - **K-Beauty Discovery to Retail Conversion** — translates qualitative NZ shopper signals into a two-layer discovery experience and a retailer-test proposal. See `strategy/16_kbeauty_discovery_to_retail_conversion.md` and `visuals/nz_kbeauty_discovery_to_conversion.svg`.
 
 
-## Account & retail analytics dashboard
+
+## Market intelligence visualisations (redesigned)
 
 Run from the repository root:
 
@@ -106,21 +107,15 @@ Run from the repository root:
 python scripts/account_landscape.py
 ```
 
-Generated visuals:
-- `visuals/generated/nz_account_intelligence_dashboard.png` — account evidence, research priority and next commercial question.
-- `visuals/generated/nz_anua_exact_sku_price_comparison.png` — observed retail price range for matching ANUA product and pack-size combinations.
-- `visuals/generated/nz_sephora_review_visibility.png` — displayed review footprint in the captured Sephora NZ sample.
+The script generates:
+- `visuals/generated/nz_account_intelligence_dashboard.png` — four-panel executive dashboard: evidence donut, account-priority lollipop, channel/evidence stacked bars, and evidence-priority map.
+- `visuals/generated/nz_anua_exact_sku_price_comparison.png` — retailer-level price lollipops, restricted to exact ANUA product and pack-size matches.
+- `visuals/generated/nz_sephora_review_visibility.png` — price-rating bubble chart, with bubble size representing displayed review counts.
+- `visuals/generated/nz_sephora_category_assortment.png` — stacked category assortment chart from captured product listings.
 
-Supporting outputs:
-- `outputs/nz_account_evidence_summary.csv`
-- `outputs/nz_anua_exact_sku_price_summary.csv`
-- `outputs/nz_sephora_brand_review_summary.csv`
+It also refreshes three CSV summaries in `outputs/`.
 
-Interpretation guardrails:
-- Account priority is a research sequence, not a validated revenue opportunity ranking.
-- A public product listing does not establish physical-store ranging, sell-out, market share or distributor rights.
-- Price comparisons exclude products with missing pack sizes and multi-size entry prices.
-- Displayed review counts are descriptive retailer-page signals, not sales or market share.
+**Interpretation limits:** public listings do not prove store-wide ranging, sell-out, market share or distributor rights. Retailer review counts are visibility/engagement proxies, not sales. Captured product samples are not complete retailer assortments. Price comparisons exclude missing sizes and multi-size entry prices.
 
 ## Reproducible analysis
 
