@@ -1,0 +1,22 @@
+field,definition,required,grain,validation_rule,notes
+week_start,Week commencing date,Yes,Week,ISO date YYYY-MM-DD,Use one consistent week calendar per partner
+retailer,Account or retailer name,Yes,Account,Nonblank,Use agreed account master
+store_id,Store or online channel identifier,Yes,Store,Nonblank,Use stable ID; use ONLINE for ecommerce if no store ID
+sku_id,Unique retailer SKU or brand SKU,Yes,SKU,Nonblank,Map retailer SKU to brand SKU separately if needed
+product_name,Product display name,Yes,SKU,Nonblank,Do not rely on product name alone for matching
+units_sold,Gross units sold to shoppers,Yes,Store-SKU-week,Numeric >= 0,Confirm whether partner reports units before or after returns
+gross_sales_nzd,Gross retail sales before discount and returns,Yes,Store-SKU-week,Numeric >= 0,Confirm GST treatment and currency
+discount_nzd,Discount value applied to gross sales,Yes,Store-SKU-week,Numeric >= 0,Partner definition must be consistent
+returns_units,Returned units in the week,Yes,Store-SKU-week,Numeric >= 0,Do not subtract twice if units_sold is already net of returns
+returns_nzd,Value of returns,Yes,Store-SKU-week,Numeric >= 0,Same sales basis as gross_sales_nzd
+net_sales_nzd,Net retail sales after discounts and returns,Yes,Store-SKU-week,Gross - discount - returns within NZ$0.02,Confirm GST treatment
+opening_stock_units,Opening on-hand units,Yes,Store-SKU-week,Numeric >= 0,Snapshot at start of week
+receipts_units,Units received during week,Yes,Store-SKU-week,Numeric >= 0,Reconcile opening + receipts - units - returns/adjustments to closing
+closing_stock_units,Closing on-hand units,Yes,Store-SKU-week,Numeric >= 0,Snapshot at end of week
+in_stock_days,Days available for sale,Yes,Store-SKU-week,0 <= value <= ranged_days,Use daily availability if possible
+ranged_days,Days SKU was ranged and expected to be available,Yes,Store-SKU-week,Numeric > 0,Defines denominator for in-stock rate
+promo_flag,Whether a promotion was active,Yes,Store-SKU-week,yes or no,For detailed promo analysis add promo mechanic and funding fields
+unit_cost_nzd,Unit cost for gross profit proxy,Yes,Store-SKU-week,Numeric >= 0,Specify whether brand COGS or retailer purchase cost
+trade_spend_nzd,Trade/marketing spend allocated to row,Yes,Store-SKU-week,Numeric >= 0,Use consistent allocation basis; avoid double counting
+source_type,Source classification,Yes,Row,Partner / Internal / Public / Illustrative,Do not mix illustrative rows with partner data
+source_reference,File, report or extract reference,Yes,Row,Nonblank,Keep audit trail and reporting period
