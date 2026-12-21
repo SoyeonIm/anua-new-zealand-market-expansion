@@ -1,142 +1,301 @@
-"""Generate decision-led ANUA NZ account and retail analytics visuals.
-Run: python scripts/account_landscape.py
-Outputs: three PNG charts and three supporting CSV summaries under visuals/generated and outputs.
+"""Create colorful, readable market-intelligence charts for ANUA NZ.
+Run from repository root: python scripts/account_landscape.py
+
+Outputs are descriptive research visuals, not audited sell-out or market-share analysis.
 """
 from pathlib import Path
 import pandas as pd
+import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA, VIS, OUT = ROOT / "data", ROOT / "visuals/generated", ROOT / "outputs"
+DATA = ROOT / "data"
+VIS = ROOT / "visuals" / "generated"
+OUT = ROOT / "outputs"
 VIS.mkdir(parents=True, exist_ok=True)
 OUT.mkdir(parents=True, exist_ok=True)
 
-NAVY, INK, MUTED = "#14243A", "#1E2937", "#536273"
-GRID, BG, WHITE = "#D9E0E7", "#F3F5F7", "#FFFFFF"
-TEAL, BLUE, AMBER, RED = "#007F73", "#3273A8", "#D58A00", "#C94C4C"
-plt.rcParams.update({"font.family":"DejaVu Sans","axes.titleweight":"bold",
-    "axes.labelcolor":INK,"text.color":INK,"xtick.color":MUTED,
-    "ytick.color":INK,"axes.edgecolor":GRID,"figure.facecolor":BG,
-    "axes.facecolor":WHITE,"savefig.facecolor":BG})
+# A consistent, high-contrast palette; colors encode categories, not decoration.
+C = {
+    "navy": "#182B49", "ink": "#263445", "muted": "#66758A",
+    "grid": "#E1E7EF", "paper": "#F5F7FB", "white": "#FFFFFF",
+    "teal": "#00A896", "blue": "#3A86FF", "purple": "#845EC2",
+    "coral": "#FF6B6B", "orange": "#F4A261", "yellow": "#E9C46A",
+    "green": "#4C956C", "pink": "#D65DB1", "grey": "#8A99AA",
+}
+plt.rcParams.update({
+    "font.family": "DejaVu Sans", "font.size": 9,
+    "axes.titleweight": "bold", "axes.titlesize": 15,
+    "axes.labelsize": 9, "axes.labelcolor": C["ink"],
+    "text.color": C["ink"], "xtick.color": C["muted"],
+    "ytick.color": C["ink"], "axes.edgecolor": C["grid"],
+    "axes.facecolor": C["white"], "figure.facecolor": C["paper"],
+    "savefig.facecolor": C["paper"], "axes.spines.top": False,
+    "axes.spines.right": False,
+})
+PALETTE = [C["teal"], C["blue"], C["purple"], C["coral"],
+           C["orange"], C["green"], C["pink"], C["yellow"]]
 
-def save(fig, name):
-    fig.savefig(VIS / name, dpi=240, bbox_inches="tight", facecolor=fig.get_facecolor())
+def finish(fig, filename):
+    fig.savefig(VIS / filename, dpi=240, bbox_inches="tight",
+                facecolor=fig.get_facecolor())
     plt.close(fig)
-    print(f"Saved {VIS / name}")
+    print("Created " + str(VIS / filename))
 
 def status(v):
-    s = str(v).lower()
-    if s.startswith("confirmed"): return "Confirmed listing"
-    if "named" in s or "included" in s or "mention" in s: return "Mentioned — verify"
-    return "Not located"
+    s = str(v).strip().lower()
+    if s.startswith("confirmed"):
+        return "Confirmed online listing"
+    if "named" in s or "included" in s or "mention" in s:
+        return "Mentioned — verify"
+    return "Not located in reviewed source"
 
-# 1. Account evidence dashboard
-a = pd.read_csv(DATA / "nz_account_landscape.csv")
-required = {"account","channel_type","anua_presence_evidence","priority_for_research"}
-if required - set(a.columns): raise ValueError(f"Missing account fields: {required-set(a.columns)}")
-a["priority_for_research"] = pd.to_numeric(a["priority_for_research"], errors="raise").astype(int)
-if not a["priority_for_research"].between(1,3).all(): raise ValueError("Priority must be 1–3.")
-a["evidence_status"] = a["anua_presence_evidence"].map(status)
-a.sort_values(["priority_for_research","account"], inplace=True)
-a.to_csv(OUT / "nz_account_evidence_summary.csv", index=False)
+def clean_axes(ax):
+    ax.grid(axis="x", color=C["grid"], linewidth=.8)
+    ax.set_axisbelow(True)
+    ax.spines["left"].set_visible(False)
+    ax.spines["bottom"].set_color(C["grid"])
+    ax.tick_params(axis="y", length=0, pad=8)
 
-fig = plt.figure(figsize=(16,9), facecolor=BG)
-gs = fig.add_gridspec(2,1,height_ratios=[0.28,0.72],left=.06,right=.97,top=.93,bottom=.11,hspace=.1)
-head = fig.add_subplot(gs[0]); head.axis("off")
-head.text(0,.92,"ANUA  /  NEW ZEALAND",color=TEAL,fontsize=10,fontweight="bold",transform=head.transAxes)
-head.text(0,.60,"Account intelligence dashboard",color=NAVY,fontsize=23,fontweight="bold",transform=head.transAxes)
-head.text(0,.34,"Public footprint  •  Evidence confidence  •  Next account action",color=MUTED,fontsize=10,transform=head.transAxes)
-counts = [("ACCOUNTS",len(a),NAVY),("CONFIRMED",sum(a.evidence_status=="Confirmed listing"),TEAL),
-          ("VERIFY RANGING",sum(a.evidence_status=="Mentioned — verify"),AMBER),
-          ("NOT LOCATED",sum(a.evidence_status=="Not located"),RED)]
-for i,(label,val,col) in enumerate(counts):
-    x=i*.255
-    head.add_patch(plt.Rectangle((x,-.48),.235,.55,transform=head.transAxes,
-        facecolor=WHITE,edgecolor=GRID,linewidth=.8,clip_on=False))
-    head.text(x+.018,-.13,str(val),fontsize=22,color=col,fontweight="bold",transform=head.transAxes)
-    head.text(x+.018,-.36,label,fontsize=8,color=MUTED,fontweight="bold",transform=head.transAxes)
+# -------------------------------------------------------------------
+# Load and validate inputs
+# -------------------------------------------------------------------
+accounts = pd.read_csv(DATA / "nz_account_landscape.csv")
+need = {"account", "channel_type", "anua_presence_evidence", "priority_for_research"}
+if not need.issubset(accounts.columns):
+    raise ValueError("Account landscape is missing required columns: " + str(need-set(accounts.columns)))
+accounts["priority_for_research"] = pd.to_numeric(accounts["priority_for_research"], errors="raise").astype(int)
+if not accounts["priority_for_research"].between(1, 3).all():
+    raise ValueError("Research priority must be 1, 2 or 3.")
+accounts["evidence_status"] = accounts["anua_presence_evidence"].map(status)
+accounts.to_csv(OUT / "nz_account_evidence_summary.csv", index=False)
 
-ax=fig.add_subplot(gs[1]); ax.set_facecolor(WHITE); ax.set_xlim(0,100); ax.set_ylim(-.8,len(a)-.1); ax.invert_yaxis()
-ax.set_yticks(range(len(a))); ax.set_yticklabels(a.account,fontsize=9,fontweight="bold")
-ax.set_xticks([]); ax.tick_params(axis="y",length=0,pad=12)
-for s in ["top","right","bottom","left"]: ax.spines[s].set_visible(False)
-for x in [39,59,75]: ax.axvline(x,color=GRID,lw=.8,zorder=0)
-for x,label in [(39,"EVIDENCE STATUS"),(59,"RESEARCH PRIORITY"),(75,"NEXT COMMERCIAL QUESTION")]:
-    ax.text(x,-.52,label,fontsize=8,color=MUTED,fontweight="bold",va="center")
-cols={"Confirmed listing":TEAL,"Mentioned — verify":AMBER,"Not located":RED}
-actions={
-"Chemist Warehouse NZ / Ultra Beauty":"SKU sell-out + store ranging",
-"Farmers NZ":"Live SKU + store availability","Sephora NZ":"PDP traffic + SKU conversion",
-"W Cosmetics NZ":"Current stores + supply route","K-Beauty Shop NZ":"SKU velocity + stock turns",
-"HIKOCO":"Current ranging + buyer access","Kiss & Makeup":"Active SKUs + supply source"}
-for i,r in enumerate(a.itertuples(index=False)):
-    ax.scatter([40.2],[i],s=115,color=cols[r.evidence_status],edgecolor=WHITE,lw=1,zorder=3)
-    ax.text(42,i,r.evidence_status,fontsize=8,color=INK,va="center")
-    p=int(r.priority_for_research); ax.text(60,i,f"P{p}",fontsize=9,fontweight="bold",
-        color={1:TEAL,2:BLUE,3:AMBER}[p],va="center")
-    ax.text(75,i,actions.get(r.account,"Validate account"),fontsize=8,color=INK,va="center")
-    ax.axhline(i+.48,color="#E9EDF1",lw=.7,zorder=0)
-fig.text(.06,.035,"Listings indicate public/online presence, not store-wide ranging, sell-out, market share or distributor rights. "
-    "Priority is a research sequence, not a sales ranking. Snapshot: 21 Dec 2026 | Sources: S014, S054–S060",
-    fontsize=7.3,color=MUTED)
-save(fig,"nz_account_intelligence_dashboard.png")
+# -------------------------------------------------------------------
+# 1. Executive dashboard: separated KPI row + four distinct charts.
+# -------------------------------------------------------------------
+confirmed = int((accounts.evidence_status == "Confirmed online listing").sum())
+verify = int((accounts.evidence_status == "Mentioned — verify").sum())
+not_found = int((accounts.evidence_status == "Not located in reviewed source").sum())
+fig = plt.figure(figsize=(16, 10), facecolor=C["paper"])
+fig.suptitle("ANUA  |  NEW ZEALAND MARKET INTELLIGENCE",
+             x=.055, y=.975, ha="left", fontsize=21, color=C["navy"], fontweight="bold")
+fig.text(.055, .935, "Account footprint • channel structure • research priorities • evidence quality",
+         fontsize=10, color=C["muted"])
+# KPI cards: independent top band, never share axes with charts.
+kpis = [
+    ("ACCOUNTS REVIEWED", str(len(accounts)), C["navy"]),
+    ("CONFIRMED ONLINE", str(confirmed), C["teal"]),
+    ("VERIFY CURRENT RANGING", str(verify), C["orange"]),
+    ("NOT LOCATED", str(not_found), C["coral"]),
+]
+for i, (label, value, color) in enumerate(kpis):
+    x = .055 + i * .235
+    card = fig.add_axes([x, .815, .215, .085])
+    card.set_facecolor(C["white"])
+    card.set_xticks([]); card.set_yticks([])
+    for sp in card.spines.values(): sp.set_color(C["grid"])
+    card.text(.08, .58, value, transform=card.transAxes, fontsize=23,
+              color=color, fontweight="bold", va="center")
+    card.text(.08, .18, label, transform=card.transAxes, fontsize=7.5,
+              color=C["muted"], fontweight="bold", va="center")
 
-# 2. Like-for-like ANUA prices: exact product and pack size only
-p=pd.read_csv(DATA / "nz_competitor_price_snapshot.csv")
-p["price_nzd"]=pd.to_numeric(p.price_nzd,errors="coerce")
-p["size"]=p["size"].fillna("").astype(str).str.strip()
-p=p[p.brand.str.upper().eq("ANUA") & p["size"].ne("") & p.price_nzd.notna()].copy()
-rows=[]
-for (product,size),g in p.groupby(["product","size"]):
-    if g.retailer.nunique()<2: continue
-    rows.append({"product":product,"size":size,"min_nzd":g.price_nzd.min(),
-        "median_nzd":g.price_nzd.median(),"max_nzd":g.price_nzd.max(),
-        "spread_nzd":g.price_nzd.max()-g.price_nzd.min(),
-        "retailer_count":g.retailer.nunique(),"observations":len(g),
-        "retailers":" | ".join(g.retailer.drop_duplicates()),
-        "source_ids":" | ".join(g.source_id.drop_duplicates())})
-ps=pd.DataFrame(rows)
-if ps.empty: raise ValueError("No multi-retailer exact-SKU/size comparisons found.")
-ps.to_csv(OUT/"nz_anua_exact_sku_price_summary.csv",index=False)
-fig,ax=plt.subplots(figsize=(13,6.5),facecolor=BG); ax.set_facecolor(WHITE)
-ps=ps.sort_values("median_nzd").reset_index(drop=True)
-for i,r in ps.iterrows():
-    ax.hlines(i,r.min_nzd,r.max_nzd,color=BLUE,lw=7,zorder=2)
-    ax.scatter(r.median_nzd,i,s=105,color=TEAL,edgecolor=WHITE,lw=1.2,zorder=3)
-    ax.text(r.max_nzd+.8,i,f"NZD {r.min_nzd:.2f}–{r.max_nzd:.2f}",fontsize=8.5,va="center")
-ax.set_yticks(range(len(ps))); ax.set_yticklabels([f"{r['product']} ({r['size']})" for _,r in ps.iterrows()],fontsize=8)
-ax.invert_yaxis(); ax.set_xlabel("Observed retail price (NZD) • same product and pack size",fontweight="bold")
-ax.set_title("ANUA price dispersion across New Zealand retailers",loc="left",fontsize=17,color=NAVY,pad=18)
-ax.grid(axis="x",color=GRID,lw=.8); ax.set_axisbelow(True)
-for s in ["top","right","left"]: ax.spines[s].set_visible(False)
-ax.legend(handles=[plt.Line2D([0],[0],color=BLUE,lw=5,label="Observed retailer price range"),
-    plt.Line2D([0],[0],marker="o",color="w",markerfacecolor=TEAL,markersize=9,label="Median observed price")],
-    loc="lower right",frameon=False,fontsize=8)
-fig.text(.01,.015,"Excludes missing pack sizes and multi-size entry prices. Snapshot: 21 Dec 2026 | Sources: S017, S019, S037, S039–S042",
-    fontsize=7.3,color=MUTED)
-save(fig,"nz_anua_exact_sku_price_comparison.png")
+# Chart A: evidence mix donut.
+ax1 = fig.add_axes([.055, .49, .27, .27])
+evidence = accounts.evidence_status.value_counts().reindex(
+    ["Confirmed online listing", "Mentioned — verify", "Not located in reviewed source"], fill_value=0)
+wedges, _ = ax1.pie(evidence.values, startangle=90, counterclock=False,
+    colors=[C["teal"], C["orange"], C["coral"]],
+    wedgeprops={"width": .36, "edgecolor": C["white"], "linewidth": 2})
+ax1.text(0, .08, str(len(accounts)), ha="center", va="center",
+         fontsize=23, fontweight="bold", color=C["navy"])
+ax1.text(0, -.22, "accounts", ha="center", va="center", fontsize=8, color=C["muted"])
+ax1.set_title("Public evidence status", loc="left", color=C["navy"], pad=12)
+ax1.legend(wedges, ["Confirmed online", "Mentioned — verify", "Not located"],
+           loc="lower center", bbox_to_anchor=(.5, -.22), frameon=False,
+           fontsize=7, ncol=1)
 
-# 3. Sephora NZ displayed review counts: descriptive engagement proxy
-s=pd.read_csv(DATA/"sephora_nz_competitive_snapshot.csv")
-s["review_count"]=pd.to_numeric(s.review_count,errors="coerce")
-s["rating"]=pd.to_numeric(s.rating,errors="coerce")
-rs=s.groupby("brand",as_index=False).agg(captured_products=("product","nunique"),
-    visible_review_count=("review_count","sum"),mean_displayed_rating=("rating","mean"),
-    products_with_review_data=("review_count","count"))
-rs.to_csv(OUT/"nz_sephora_brand_review_summary.csv",index=False,float_format="%.2f")
-rs=rs.sort_values("visible_review_count")
-fig,ax=plt.subplots(figsize=(11,6),facecolor=BG); ax.set_facecolor(WHITE)
-bars=ax.barh(rs.brand,rs.visible_review_count,
-    color=[TEAL if b=="ANUA" else BLUE for b in rs.brand],height=.62)
-ax.bar_label(bars,labels=[f"{int(v):,}" for v in rs.visible_review_count],
-    padding=5,fontsize=9,color=INK,fontweight="bold")
-ax.set_title("Sephora NZ | Visible review footprint in captured listings",loc="left",fontsize=16,color=NAVY,pad=18)
-ax.set_xlabel("Sum of displayed product review counts (captured sample)",fontweight="bold")
-ax.grid(axis="x",color=GRID,lw=.8); ax.set_axisbelow(True)
-for side in ["top","right","left"]: ax.spines[side].set_visible(False)
-fig.text(.01,.015,"Not sales, market share or like-for-like brand ranking. Captured product counts differ. Snapshot: 21 Dec 2026 | Sources: S046–S053",
-    fontsize=7.1,color=MUTED)
-save(fig,"nz_sephora_review_visibility.png")
+# Chart B: research priority by account, lollipop not a cramped table.
+ax2 = fig.add_axes([.39, .49, .55, .27])
+a_sorted = accounts.sort_values(["priority_for_research", "account"], ascending=[True, True])
+y = np.arange(len(a_sorted))
+pcols = [C["teal"] if p == 1 else C["blue"] if p == 2 else C["orange"]
+         for p in a_sorted.priority_for_research]
+ax2.hlines(y, 0, a_sorted.priority_for_research, color=C["grid"], linewidth=3)
+ax2.scatter(a_sorted.priority_for_research, y, s=125, c=pcols,
+            edgecolors=C["white"], linewidths=1.5, zorder=3)
+for yi, val in zip(y, a_sorted.priority_for_research):
+    ax2.text(val + .08, yi, "P" + str(val), va="center", fontsize=8, fontweight="bold")
+ax2.set_yticks(y); ax2.set_yticklabels(a_sorted.account, fontsize=8)
+ax2.invert_yaxis(); ax2.set_xlim(0, 3.65); ax2.set_xticks([1, 2, 3])
+ax2.set_xlabel("Research priority (P1 = investigate first)")
+ax2.set_title("Account research sequence", loc="left", color=C["navy"], pad=12)
+clean_axes(ax2)
 
-print(f"Accounts: {len(a)} | evidence counts: {a.evidence_status.value_counts().to_dict()}")
-print(f"Exact-SKU/size price groups: {len(ps)} | Sephora brands: {len(rs)}")
+# Chart C: channel mix stacked by evidence status.
+ax3 = fig.add_axes([.055, .12, .42, .27])
+cross = pd.crosstab(accounts.channel_type, accounts.evidence_status).reindex(
+    columns=["Confirmed online listing", "Mentioned — verify", "Not located in reviewed source"], fill_value=0)
+cross = cross.loc[cross.sum(axis=1).sort_values(ascending=True).index]
+left = np.zeros(len(cross))
+for col, color, label in [
+    ("Confirmed online listing", C["teal"], "Confirmed online"),
+    ("Mentioned — verify", C["orange"], "Mentioned — verify"),
+    ("Not located in reviewed source", C["coral"], "Not located"),
+]:
+    vals = cross[col].values
+    ax3.barh(cross.index, vals, left=left, color=color, label=label, height=.62)
+    left += vals
+ax3.set_title("Channel types × evidence status", loc="left", color=C["navy"], pad=12)
+ax3.set_xlabel("Number of accounts")
+ax3.legend(frameon=False, fontsize=7, loc="lower right")
+clean_axes(ax3)
+
+# Chart D: account evidence map with priority color and evidence symbol.
+ax4 = fig.add_axes([.53, .12, .41, .27])
+status_y = {"Confirmed online listing": 3, "Mentioned — verify": 2, "Not located in reviewed source": 1}
+for _, row in accounts.iterrows():
+    xx = int(row.priority_for_research)
+    yy = status_y[row.evidence_status]
+    color = {1:C["teal"], 2:C["blue"], 3:C["orange"]}[xx]
+    ax4.scatter(xx, yy, s=170, color=color, edgecolor=C["white"], linewidth=1.5, alpha=.95)
+    short = row.account.replace(" NZ / Ultra Beauty", "").replace(" NZ", "")
+    ax4.annotate(short, (xx, yy), xytext=(5, 6), textcoords="offset points",
+                 fontsize=6.7, color=C["ink"])
+ax4.set_xlim(.5, 3.7); ax4.set_ylim(.5, 3.55)
+ax4.set_xticks([1,2,3], ["P1", "P2", "P3"])
+ax4.set_yticks([1,2,3], ["Not located", "Verify", "Confirmed"])
+ax4.set_xlabel("Research priority")
+ax4.set_title("Evidence × priority map", loc="left", color=C["navy"], pad=12)
+ax4.grid(color=C["grid"], linewidth=.7); ax4.set_axisbelow(True)
+ax4.spines["left"].set_visible(True); ax4.spines["left"].set_color(C["grid"])
+ax4.spines["bottom"].set_color(C["grid"])
+fig.text(.055, .045,
+    "Evidence reflects public sources only. Online listing ≠ physical-store ranging, sell-out, market share or distribution rights. "
+    "Priority is a research sequence, not a revenue ranking. Snapshot: 21 Dec 2026.",
+    fontsize=7.5, color=C["muted"])
+finish(fig, "nz_account_intelligence_dashboard.png")
+
+# -------------------------------------------------------------------
+# 2. Exact-SKU price observations: one lollipop per retailer + SKU.
+# -------------------------------------------------------------------
+prices = pd.read_csv(DATA / "nz_competitor_price_snapshot.csv")
+required = {"brand","product","size","retailer","price_nzd","source_id"}
+if not required.issubset(prices.columns):
+    raise ValueError("Price snapshot missing columns: " + str(required-set(prices.columns)))
+prices["price_nzd"] = pd.to_numeric(prices.price_nzd, errors="coerce")
+prices["size"] = prices["size"].fillna("").astype(str).str.strip()
+prices = prices[prices.brand.str.upper().eq("ANUA") & prices["size"].ne("") & prices.price_nzd.notna()].copy()
+# Retain only products with 2+ retailers at the same size.
+valid = prices.groupby(["product","size"]).retailer.transform("nunique") >= 2
+prices = prices[valid].copy()
+if prices.empty:
+    raise ValueError("No exact product/pack-size comparisons across multiple retailers.")
+prices["sku_label"] = prices["product"] + " (" + prices["size"] + ")"
+prices = prices.sort_values(["sku_label","price_nzd"], ascending=[True, True])
+prices.to_csv(OUT / "nz_anua_exact_sku_price_summary.csv", index=False)
+
+sku_labels = prices.sku_label.drop_duplicates().tolist()
+fig, ax = plt.subplots(figsize=(13, max(5, len(prices)*.42 + 1.5)), facecolor=C["paper"])
+fig.subplots_adjust(left=.36, right=.96, top=.86, bottom=.14)
+fig.suptitle("ANUA | Like-for-like retailer price comparison",
+             x=.36, y=.96, ha="left", fontsize=18, color=C["navy"], fontweight="bold")
+fig.text(.36, .915, "Only exact product + pack-size matches • observed listed price in NZD",
+         fontsize=9, color=C["muted"])
+retailer_colors = {}
+for i, retailer in enumerate(prices.retailer.drop_duplicates()):
+    retailer_colors[retailer] = PALETTE[i % len(PALETTE)]
+y_positions = np.arange(len(prices))[::-1]
+for yv, (_, r) in zip(y_positions, prices.iterrows()):
+    col = retailer_colors[r.retailer]
+    ax.hlines(yv, 0, r.price_nzd, color=col, alpha=.22, linewidth=2)
+    ax.scatter(r.price_nzd, yv, s=105, color=col, edgecolor=C["white"], linewidth=1.2, zorder=3)
+    ax.text(r.price_nzd + .6, yv, "$" + format(r.price_nzd, ".2f"),
+            va="center", fontsize=8, fontweight="bold", color=C["ink"])
+labels = [r.retailer for _,r in prices.iterrows()]
+ax.set_yticks(y_positions)
+ax.set_yticklabels([sku + "  |  " + ret for sku,ret in zip(prices.sku_label,labels)], fontsize=7.5)
+ax.set_xlim(0, prices.price_nzd.max()*1.24)
+ax.set_xlabel("Retail price (NZD)")
+ax.set_title("Price by retailer", loc="left", fontsize=11, color=C["navy"], pad=10)
+clean_axes(ax)
+handles = [plt.Line2D([0],[0],marker="o",linestyle="",color=col,
+          markerfacecolor=col,markersize=8,label=ret)
+          for ret,col in retailer_colors.items()]
+ax.legend(handles=handles, frameon=False, ncol=min(3,len(handles)),
+          fontsize=7.5, loc="upper right", bbox_to_anchor=(1,.99))
+fig.text(.36,.045,"Missing pack sizes and multi-size entry prices excluded. Price is not adjusted for promotions, shipping or margin. "
+    "Snapshot: 21 Dec 2026.",fontsize=7.2,color=C["muted"])
+finish(fig,"nz_anua_exact_sku_price_comparison.png")
+
+# -------------------------------------------------------------------
+# 3. Sephora snapshot: bubble scatter (price x rating, bubble = reviews).
+# -------------------------------------------------------------------
+sephora = pd.read_csv(DATA / "sephora_nz_competitive_snapshot.csv")
+need = {"brand","product","price_nzd","rating","review_count","category"}
+if not need.issubset(sephora.columns):
+    raise ValueError("Sephora snapshot missing: " + str(need-set(sephora.columns)))
+for col in ["price_nzd","rating","review_count"]:
+    sephora[col] = pd.to_numeric(sephora[col], errors="coerce")
+sephora = sephora.dropna(subset=["price_nzd","rating","review_count"]).copy()
+summary = sephora.groupby("brand",as_index=False).agg(
+    captured_products=("product","nunique"),
+    visible_review_count=("review_count","sum"),
+    mean_displayed_rating=("rating","mean"),
+    median_listed_price=("price_nzd","median"))
+summary.to_csv(OUT/"nz_sephora_brand_review_summary.csv",index=False,float_format="%.2f")
+
+fig, ax = plt.subplots(figsize=(12,7),facecolor=C["paper"])
+fig.subplots_adjust(left=.10,right=.97,top=.84,bottom=.15)
+fig.suptitle("Sephora NZ | Product price, displayed rating & review footprint",
+             x=.10,y=.95,ha="left",fontsize=17,color=C["navy"],fontweight="bold")
+fig.text(.10,.905,"Each bubble = one captured product • bubble area scales with visible review count",
+         fontsize=9,color=C["muted"])
+brands=sephora.brand.drop_duplicates().tolist()
+brand_color={b:PALETTE[i%len(PALETTE)] for i,b in enumerate(brands)}
+for brand,g in sephora.groupby("brand"):
+    ax.scatter(g.price_nzd,g.rating,
+        s=np.maximum(g.review_count,8)*1.5,
+        color=brand_color[brand],alpha=.78,edgecolors=C["white"],linewidths=1.1,label=brand)
+    for _,r in g.iterrows():
+        if r.review_count >= 80:
+            label = brand + " · " + str(r.product)[:24]
+            ax.annotate(label,(r.price_nzd,r.rating),xytext=(5,5),
+                textcoords="offset points",fontsize=6.5,color=C["ink"])
+ax.set_xlabel("Listed price (NZD)")
+ax.set_ylabel("Displayed retailer rating (out of 5)")
+ax.set_ylim(max(0,sephora.rating.min()-.25),5.1)
+ax.set_xlim(0,sephora.price_nzd.max()*1.15)
+ax.grid(color=C["grid"],linewidth=.8); ax.set_axisbelow(True)
+ax.legend(frameon=False,ncol=min(4,len(brands)),fontsize=8,loc="lower right")
+fig.text(.10,.055,"Captured Sephora product sample only. Review counts are engagement/visibility proxies, not sales or market share; "
+    "products, sizes and review histories are not matched. Snapshot: 21 Dec 2026.",
+    fontsize=7.2,color=C["muted"])
+finish(fig,"nz_sephora_review_visibility.png")
+
+# -------------------------------------------------------------------
+# 4. Category-level assortment: stacked product count by brand.
+# -------------------------------------------------------------------
+cat = sephora.groupby(["category","brand"]).product.nunique().unstack(fill_value=0)
+cat = cat.loc[cat.sum(axis=1).sort_values(ascending=True).index]
+fig,ax=plt.subplots(figsize=(11,6.5),facecolor=C["paper"])
+fig.subplots_adjust(left=.18,right=.96,top=.85,bottom=.15)
+fig.suptitle("Sephora NZ | Captured product assortment by category",
+             x=.18,y=.96,ha="left",fontsize=17,color=C["navy"],fontweight="bold")
+left=np.zeros(len(cat))
+for i,brand in enumerate(cat.columns):
+    vals=cat[brand].values
+    ax.barh(cat.index,vals,left=left,color=brand_color.get(brand,PALETTE[i%len(PALETTE)]),
+            label=brand,height=.66)
+    left += vals
+ax.set_xlabel("Distinct captured products")
+ax.legend(frameon=False,ncol=min(4,len(cat.columns)),fontsize=8,loc="lower right")
+clean_axes(ax)
+fig.text(.18,.055,"Counts reflect products in the captured dataset, not complete retailer assortment or market share. "
+    "Snapshot: 21 Dec 2026.",fontsize=7.2,color=C["muted"])
+finish(fig,"nz_sephora_category_assortment.png")
+
+print("Accounts: " + str(len(accounts)))
+print("Price observations retained: " + str(len(prices)))
+print("Sephora product observations retained: " + str(len(sephora)))
+print("Generated 4 visuals and 3 CSV summaries.")
