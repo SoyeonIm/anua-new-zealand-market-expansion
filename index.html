@@ -34,7 +34,99 @@ h1,h2,h3,p{margin-top:0}h1{font:800 clamp(30px,4vw,48px)/1.12 Manrope,sans-serif
 .loading,.error{padding:22px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--muted);font-size:12px}.error{color:#a33;background:#fff5f5}
 @media(max-width:900px){.shell{padding:0 22px}.nav{gap:14px}.hero{display:block}.hero-note{margin-top:18px}.kpis{grid-template-columns:repeat(2,1fr)}.callout{grid-template-columns:1fr} .grid{grid-template-columns:1fr}.executive-readout{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.shell{padding:0 15px}.topbar{height:60px}.nav{display:none}.updated{font-size:9px}.brand{font-size:11px}main{padding-top:28px}.lede{font-size:13px}.kpis{gap:9px}.kpi{padding:14px;min-height:100px}.kpi-value{font-size:27px}.kpi-label{font-size:9px}.section{margin:32px 0}.section-head{display:block}.section-head p{margin-top:7px}.panel{padding:17px 14px}.chart-wrap{height:250px}.chart-wrap.tall{height:310px}.insight-row,.method{grid-template-columns:1fr}.executive-readout{grid-template-columns:1fr}.action-list{grid-template-columns:1fr}.callout{padding:20px}.footer-inner{display:block}.footer-inner span{display:block;margin-top:7px}}
-</style>
+<style id="commercial-redesign">
+:root{--bg:#fff;--paper:#fff;--ink:#172321;--muted:#65716d;--line:#dfe5e1;--navy:#163b32;--teal:#147b66;--blue:#4774a8;--amber:#b9822c;--coral:#b85d59;--radius:0px;--shadow:none}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.45;color:#1d2926}
+.shell{max-width:1380px;padding:0 48px}
+.topbar{height:58px;position:sticky;background:#fff}
+.brand{font-family:Arial,sans-serif;font-size:12px;letter-spacing:.12em}
+.brandmark{width:27px;height:27px;border-radius:0;background:#163b32}
+.nav{gap:22px;font-size:10px;letter-spacing:.07em}
+.updated{font-size:10px;letter-spacing:.06em}
+main{padding:45px 0 54px}
+.hero{margin-bottom:16px;align-items:flex-start}
+.eyebrow{font-size:9px;letter-spacing:.18em;color:#147b66}
+h1{font:700 clamp(34px,4.3vw,54px)/1.03 Arial,Helvetica,sans-serif;letter-spacing:-.055em;color:#163b32;max-width:760px;margin:15px 0 12px}
+.lede{font-size:13px;line-height:1.55;max-width:660px;color:#56635e;margin-bottom:20px}
+.kpis{grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #9eaaa3;border-bottom:1px solid #9eaaa3;margin:24px 0 44px}
+.kpi{border:0;border-right:1px solid var(--line);border-radius:0;padding:15px 20px 15px 0;min-height:unset}
+.kpi:not(:first-child){padding-left:20px}
+.kpi:last-child{border-right:0}
+.kpi-label{font-size:9px;letter-spacing:.12em;color:#64716c}
+.kpi-value{font:700 30px/1 Arial,sans-serif;color:#163b32;margin:9px 0 4px}
+.kpi-foot{font-size:10px;color:#77827d}
+.section{margin:46px 0}
+.section-head{align-items:flex-end;border-bottom:1px solid #aeb8b2;padding-bottom:11px;margin-bottom:18px}
+.section-head h2{font:700 22px/1.12 Arial,Helvetica,sans-serif;letter-spacing:-.035em;color:#163b32;margin:5px 0 0}
+.section-head p{display:none}
+.grid{gap:26px 28px}
+.panel{border:0;border-top:2px solid #193f35;border-bottom:1px solid var(--line);border-radius:0;padding:15px 0 18px;box-shadow:none;background:#fff}
+.panel.wide{grid-column:1/-1}
+.panel-title{align-items:center;margin-bottom:13px}
+.panel-title h3{font:700 13px Arial,Helvetica,sans-serif;color:#20342d}
+.panel-title p{display:none}
+.tag{font-size:9px;text-transform:uppercase;letter-spacing:.08em;background:transparent;color:#147b66;padding:0;border-radius:0}
+.chart-wrap{height:235px}
+.chart-wrap.tall{height:290px}
+.chart-note{font-size:9px;color:#737e78;border:0;padding:5px 0 0;margin:5px 0 0}
+.channel-cards{gap:0}
+.channel-card{border:0;border-top:1px solid var(--line);border-radius:0;padding:13px 0}
+.channel-card:last-child{border-bottom:1px solid var(--line)}
+.channel-card h4{font:700 12px Arial,Helvetica,sans-serif;color:#1e302a}
+.channel-card p{font-size:10px;line-height:1.45;color:#52605a;margin:6px 0}
+.channel-card .meta{font-size:9px;line-height:1.45}
+.channel-card a{font-size:9px;text-transform:uppercase;letter-spacing:.06em}
+.map-pin{width:12px;height:12px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #183b34}
+.executive-readout{grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #aeb8b2;border-bottom:1px solid #aeb8b2}
+.readout-card{border:0;border-right:1px solid var(--line);border-top:3px solid #147b66;border-radius:0;padding:14px 17px 13px 0;min-height:unset}
+.readout-card:not(:first-child){padding-left:17px}
+.readout-card:last-child{border-right:0}
+.readout-card:nth-child(2){border-top-color:#4774a8}
+.readout-card:nth-child(3){border-top-color:#b9822c}
+.readout-card:nth-child(4){border-top-color:#65716d}
+.readout-value{font:700 26px/1 Arial,sans-serif;margin-bottom:8px}
+.readout-label{font-size:10px;min-height:28px}
+.readout-card p{font-size:9px;line-height:1.4;margin-top:6px}
+.insight-row{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:14px}
+.insight{border:0;border-right:1px solid var(--line);border-radius:0;padding:12px 14px 12px 0}
+.insight:not(:first-child){padding-left:14px}
+.insight:last-child{border-right:0}
+.insight .num{font:700 18px Arial,sans-serif;margin-bottom:5px}
+.insight strong{font-size:10px;margin-bottom:3px}
+.insight p{font-size:9px;line-height:1.4}
+.controls{gap:7px}
+.control{border:1px solid #bfc9c3;border-radius:0;padding:7px 9px;font-size:10px}
+.table-wrap{border:0;border-radius:0;overflow-x:auto}
+table{min-width:760px}
+th{background:#f2f5f3;color:#53615b;font-size:9px;padding:10px 11px;letter-spacing:.09em}
+td{padding:11px;font-size:10px;border-top:1px solid #e4e9e5}
+tbody tr:hover{background:#f8faf8}
+.account-name{font-size:10px;color:#1d3029}
+.sub{font-size:9px;line-height:1.35}
+.pill{border-radius:0;padding:3px 6px;font-size:8px;letter-spacing:.04em}
+.callout{background:#163b32;border-radius:0;padding:24px 26px;grid-template-columns:1fr 2fr;gap:24px}
+.callout h2{font:700 20px Arial,sans-serif}
+.callout p{font-size:10px}
+.action-list{gap:0;border-top:1px solid rgba(255,255,255,.25);border-bottom:1px solid rgba(255,255,255,.25)}
+.action{border:0;border-right:1px solid rgba(255,255,255,.25);border-radius:0;background:transparent;padding:12px}
+.action:last-child{border-right:0}
+.action b{font-size:10px}
+.action span{font-size:9px;line-height:1.4}
+.method{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.method article{border:0;border-right:1px solid var(--line);border-radius:0;padding:13px 14px 13px 0}
+.method article:not(:first-child){padding-left:14px}
+.method article:last-child{border-right:0}
+.method h3{font-size:10px}
+.method p{font-size:9px}
+.footer{font-size:9px}
+.loading,.error{border-radius:0;border:1px solid var(--line);padding:14px}
+#channelMap{border-radius:0!important}
+#accounts>.insight-row,#pricing>.insight-row{display:none}
+.chart-wrap canvas{max-width:100%}
+@media(max-width:900px){.shell{padding:0 22px}.executive-readout{grid-template-columns:repeat(2,1fr)}.readout-card:nth-child(2){border-right:0}.readout-card:nth-child(3){padding-left:0}.kpi:nth-child(2){border-right:0}.kpi:nth-child(3){padding-left:0}.callout{grid-template-columns:1fr}}
+@media(max-width:600px){.shell{padding:0 15px}.kpis{grid-template-columns:repeat(2,1fr)}.kpi:nth-child(2){border-right:0}.kpi:nth-child(3){padding-left:0}.executive-readout{grid-template-columns:1fr 1fr}.readout-card{padding:12px 10px 12px 0}.readout-card:not(:first-child){padding-left:10px}.readout-card:nth-child(odd){padding-left:0}.readout-card:nth-child(2){border-right:0}.readout-card:nth-child(3){border-right:1px solid var(--line)}.insight-row,.method{grid-template-columns:1fr}.insight,.method article{border-right:0;border-bottom:1px solid var(--line);padding:11px 0}.insight:not(:first-child),.method article:not(:first-child){padding-left:0}.nav{display:none}.section{margin:35px 0}.section-head h2{font-size:20px}.chart-wrap.tall{height:260px}.action-list{grid-template-columns:1fr}.action{border-right:0;border-bottom:1px solid rgba(255,255,255,.2)}}
+</style></style>
 </head>
 <body>
 <header class="topbar"><div class="shell" style="display:flex;align-items:center;justify-content:space-between;width:100%">
@@ -43,7 +135,7 @@ h1,h2,h3,p{margin-top:0}h1{font:800 clamp(30px,4vw,48px)/1.12 Manrope,sans-serif
 <div class="updated">RESEARCH SNAPSHOT · 21 DEC 2026</div>
 </div></header>
 <main class="shell">
-<section class="hero"><div><div class="eyebrow">ANUA · New Zealand</div><h1>Build the next stage of ANUA's<br>New Zealand growth.</h1><p class="lede">ANUA is already visible across major New Zealand beauty channels. The next opportunity is to improve account productivity, sharpen price positioning and convert shopper interest into sell-out.</p></div></section>
+<section class="hero"><div><div class="eyebrow">ANUA · New Zealand</div><h1>Build the next stage of ANUA's<br>New Zealand growth.</h1><p class="lede">Commercial priorities: protect current distribution, improve sell-through and expand selectively through proven channels.</p></div></section>
 <section class="kpis" id="kpis"><div class="kpi"><div class="kpi-label">Accounts reviewed</div><div class="kpi-value" id="kpiAccounts">—</div><div class="kpi-foot">Retailers and channel partners</div></div><div class="kpi"><div class="kpi-label">Confirmed online presence</div><div class="kpi-value" id="kpiConfirmed" style="color:var(--teal)">—</div><div class="kpi-foot">Public brand or product listings</div></div><div class="kpi"><div class="kpi-label">Require validation</div><div class="kpi-value" id="kpiVerify" style="color:var(--amber)">—</div><div class="kpi-foot">Mentioned in reviewed sources</div></div><div class="kpi"><div class="kpi-label">Priority 1 accounts</div><div class="kpi-value" id="kpiP1" style="color:var(--blue)">—</div><div class="kpi-foot">First research sequence</div></div></section>
 
 <section class="section" id="readout">
@@ -56,7 +148,7 @@ h1,h2,h3,p{margin-top:0}h1{font:800 clamp(30px,4vw,48px)/1.12 Manrope,sans-serif
 </div>
 </section>
 
-<section class="section" id="accounts"><div class="section-head"><div><div class="eyebrow">01 / Account performance</div><h2>Four accounts already show online presence</h2></div><p>The immediate focus is to validate store coverage and SKU sell-out before expanding the account base.</p></div>
+<section class="section" id="accounts"><div class="section-head"><div><div class="eyebrow">01 / Account performance</div><h2>Protect the base. Improve productivity.</h2></div><p></p></div>
 <div class="grid">
 <article class="panel"><div class="panel-title"><div><h3>Retail footprint</h3><p>Publicly confirmed listings across reviewed accounts</p></div><span class="tag">7 accounts</span></div><div class="chart-wrap"><canvas id="evidenceChart"></canvas></div></article>
 <article class="panel"><div class="panel-title"><div><h3>Account focus</h3><p>Recommended order for commercial follow-up</p></div><span class="tag">Account sequence</span></div><div class="chart-wrap tall"><canvas id="priorityChart"></canvas></div></article>
@@ -65,22 +157,22 @@ h1,h2,h3,p{margin-top:0}h1{font:800 clamp(30px,4vw,48px)/1.12 Manrope,sans-serif
 <div class="insight-row"><div class="insight"><div class="num" id="insightExisting">—</div><strong>Build existing accounts first</strong><p>Prioritise ranging, stock availability and conversion in current retail partners.</p></div><div class="insight"><div class="num">P1</div><strong>Measure store-level productivity</strong><p>Secure 13-week and 52-week sell-out, stock and distribution data.</p></div><div class="insight"><div class="num">P2–P3</div><strong>Expand with evidence</strong><p>Qualify supply route, buyer access and active ranging before opening new accounts.</p></div></div>
 </section>
 
-<section class="section" id="pricing"><div class="section-head"><div><div class="eyebrow">02 / Price position</div><h2>Where does ANUA sit on shelf?</h2></div><p>Exact product and pack-size matches show where retail prices diverge. Select a product to compare retailers.</p></div>
+<section class="section" id="pricing"><div class="section-head"><div><div class="eyebrow">02 / Price position</div><h2>Price position by comparable SKU</h2></div><p>Exact product and pack-size matches show where retail prices diverge. Select a product to compare retailers.</p></div>
 <div class="grid"><article class="panel wide"><div class="panel-title"><div><h3>ANUA price by retailer</h3><p>Observed shelf prices for matching product sizes</p></div><select class="control" id="skuFilter"><option value="all">All comparable SKUs</option></select></div><div class="chart-wrap tall"><canvas id="priceChart"></canvas></div><p class="chart-note">Price basis is shown in the tooltip. The snapshot includes both displayed and promotional prices; confirm promotion dates and pack-size mapping before making pricing decisions.</p></article></div>
 <div class="grid" style="margin-top:16px"><article class="panel wide"><div class="panel-title"><div><h3>Price normalised to NZD per 100ml</h3><p>Like-for-like unit price within the same product and pack size.</p></div><span class="tag">Exact-size matches only</span></div><div class="chart-wrap tall"><canvas id="unitPriceChart"></canvas></div><p class="chart-note">Only listings with a verified ml pack size and comparable product naming are included. The chart does not compare different formulas or sizes as if they were identical.</p></article></div>
 <div class="insight-row"><div class="insight"><div class="num" id="priceSkuCount">—</div><strong>Comparable products</strong><p>Exact product and pack-size matches across retailers.</p></div><div class="insight"><div class="num" id="priceSpread">—</div><strong>Largest price gap</strong><p>Difference between the highest and lowest observed retailer price.</p></div><div class="insight"><div class="num">Check first</div><strong>Commercial follow-up</strong><p>Check promotion timing, supply terms and price consistency with each account.</p></div></div>
 </section>
 
-<section class="section" id="sephora"><div class="section-head"><div><div class="eyebrow">03 / Shopper signals</div><h2>ANUA has visible shopper engagement at Sephora</h2></div><p>Review activity and category coverage help identify hero products and potential assortment gaps.</p></div>
+<section class="section" id="sephora"><div class="section-head"><div><div class="eyebrow">03 / Shopper signals</div><h2>Hero SKU signals at Sephora</h2></div><p>Review activity and category coverage help identify hero products and potential assortment gaps.</p></div>
 <div class="grid"><article class="panel"><div class="panel-title"><div><h3>Price and shopper response</h3><p>Displayed rating against listed price; bubble size represents reviews.</p></div><span class="tag">Captured listings</span></div><div class="chart-wrap tall"><canvas id="bubbleChart"></canvas></div></article><article class="panel"><div class="panel-title"><div><h3>Category assortment</h3><p>Captured product count by skincare category</p></div><span class="tag">Product count</span></div><div class="chart-wrap tall"><canvas id="assortmentChart"></canvas></div></article><article class="panel wide"><div class="panel-title"><div><h3>ANUA hero-product signals</h3><p>Visible product ratings and review activity</p></div></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Listed price</th><th>Rating</th><th>Reviews</th><th>Interpretation</th></tr></thead><tbody id="productRows"><tr><td colspan="6">Loading product data…</td></tr></tbody></table></div></article></div>
 </section>
 
-<section class="section" id="channels"><div class="section-head"><div><div class="eyebrow">04 / Channel expansion</div><h2>Three physical touchpoints worth validating</h2></div><p>Evidence-led locations across travel retail and specialist beauty. Pins are specific touchpoints, not a representation of nationwide store coverage.</p></div>
+<section class="section" id="channels"><div class="section-head"><div><div class="eyebrow">04 / Channel expansion</div><h2>Channel presence and whitespace</h2></div><p>Evidence-led locations across travel retail and specialist beauty. Pins are specific touchpoints, not a representation of nationwide store coverage.</p></div>
 <div class="grid"><article class="panel"><div class="panel-title"><div><h3>New Zealand channel footprint</h3><p>ANUA-linked public signals by location</p></div><span class="tag">Location view</span></div><div id="channelMap" style="height:390px;border-radius:8px;overflow:hidden;background:#f3f6f4"></div><p class="chart-note">Map pins use approximate location coordinates. Auckland Airport is an announced range opportunity; retailer listings do not confirm current store-level stock.</p></article>
 <article class="panel"><div class="panel-title"><div><h3>Channel opportunities</h3><p>What is evidenced and what must be confirmed</p></div><span class="tag">Account qualification</span></div><div id="channelCards" class="channel-cards"><div class="loading">Loading channel locations…</div></div></article></div>
 </section>
 
-<section class="section" id="jbp"><div class="section-head"><div><div class="eyebrow">05 / Joint business plan</div><h2>Measure the drivers behind account growth</h2></div><p>Agree the baseline with each partner first. Targets should follow actual sell-out, margin and stock data.</p></div>
+<section class="section" id="jbp"><div class="section-head"><div><div class="eyebrow">05 / Joint business plan</div><h2>Joint business plan scorecard</h2></div><p>Agree the baseline with each partner first. Targets should follow actual sell-out, margin and stock data.</p></div>
 <div class="panel"><div class="table-wrap"><table><thead><tr><th>Workstream</th><th>Baseline to request</th><th>Performance measure</th><th>Review</th></tr></thead><tbody>
 <tr><td><span class="account-name">Distribution</span></td><td>Active SKUs, stores ranged, online availability</td><td>Numeric distribution; weighted distribution where available</td><td>Monthly</td></tr>
 <tr><td><span class="account-name">Sell-out</span></td><td>13- and 52-week units and net sales by SKU</td><td>Units, net sales, growth vs baseline, SKU mix</td><td>Weekly / monthly</td></tr>
@@ -91,7 +183,14 @@ h1,h2,h3,p{margin-top:0}h1{font:800 clamp(30px,4vw,48px)/1.12 Manrope,sans-serif
 </tbody></table></div></div>
 </section>
 
-<section class="section" id="actions"><div class="callout"><div><div class="eyebrow" style="color:#76d5bd">06 / Recommended actions</div><h2>Focus on sell-out before wider expansion.</h2><p>Convert the market evidence into three practical account priorities.</p></div><div class="action-list"><div class="action"><b>01 · Align with Frostbland</b><span>Confirm territory, retailer ownership, supply coverage and current account map.</span></div><div class="action"><b>02 · Grow existing accounts</b><span>Secure SKU sell-out, store distribution, stock and conversion data from priority partners.</span></div><div class="action"><b>03 · Improve price & discovery</b><span>Review like-for-like pricing, hero-SKU visibility and need-state product education.</span></div></div></div></section>
+<section class="section" id="actions"><div class="section-head"><div><div class="eyebrow">06 / 90-day action plan</div><h2>Commercial priorities and decision gates</h2></div></div>
+<div class="table-wrap"><table><thead><tr><th>Timing</th><th>Workstream</th><th>Action</th><th>Lead</th><th>Output / decision</th></tr></thead><tbody>
+<tr><td>Days 1–15</td><td><b>Route to market</b></td><td>Reconcile Frostbland and retailer statements on official distributor status; confirm territory, account ownership, exclusivity and supply path.</td><td>Brand / Distributor</td><td>Signed-off account and channel ownership matrix.</td></tr>
+<tr><td>Days 1–30</td><td><b>Account baseline</b></td><td>Request 13-week and 52-week SKU sell-out, stock on hand, store ranging, promotion and net price from Chemist Warehouse, Farmers and Sephora.</td><td>Key Account</td><td>Baseline scorecard; identify distribution and availability gaps.</td></tr>
+<tr><td>Days 15–45</td><td><b>Price & assortment</b></td><td>Validate pack-level price architecture and hero SKU mix; agree one retailer-specific conversion test.</td><td>Commercial / Marketing</td><td>Price corridor and test plan; no price change before margin review.</td></tr>
+<tr><td>Days 30–60</td><td><b>Channel expansion</b></td><td>Qualify Auckland Duty Free and specialist accounts against buyer access, economics, compliance and supply readiness.</td><td>Business Development</td><td>Go / no-go shortlist with landed economics.</td></tr>
+<tr><td>Days 60–90</td><td><b>Scale decision</b></td><td>Review sell-out, contribution, stock cover and campaign uplift against agreed baseline.</td><td>Commercial Lead</td><td>Scale, optimise or pause by account and SKU.</td></tr>
+</tbody></table></div></section>
 
 
 <div id="loadError" aria-live="polite"></div>
@@ -153,24 +252,26 @@ function renderUnitPriceChart(){
  draw('unitPriceChart','bar',{labels,datasets:[{label:'NZD / 100ml',data:points.map(p=>p.unitPrice),backgroundColor:points.map(p=>colors[groups.indexOf(p.product+' ('+p.size+')')%colors.length]),borderRadius:5,barThickness:15}]},{indexAxis:'y',plugins:{legend:{display:false},tooltip:{...chartDefaults.plugins.tooltip,callbacks:{label:c=>'NZ$'+c.raw.toFixed(2)+' / 100ml',afterLabel:c=>points[c.dataIndex].product+' · '+points[c.dataIndex].size+' · '+points[c.dataIndex].retailer+' · '+String(points[c.dataIndex].price_basis||'').replaceAll('_',' ')}}},scales:{x:{beginAtZero:true,title:{display:true,text:'NZD per 100ml'},grid:{color:COLORS.grid},ticks:{callback:v=>'NZ$'+v}},y:{grid:{display:false},ticks:{font:{size:9}}}}});
 }
 function renderChannelMap(){
- const el=document.getElementById('channelMap');if(!el||!window.L)return;
+ const cards=document.getElementById('channelCards');
+ cards.innerHTML=channelPoints.map(p=>{
+  const isAirport=String(p.account).includes('Auckland Duty Free');
+  const status=isAirport?'Announced range':'Retailer-listed';
+  return '<article class="channel-card"><div class="channel-card-head"><div><h4>'+p.location+'</h4><div class="meta">'+p.channel+' · '+p.city+'</div></div><span class="pill '+(isAirport?'p2':'confirmed')+'">'+status+'</span></div><p>'+p.opportunity+'</p><div class="meta"><b>Validate:</b> '+p.validation+'</div><a href="'+p.source_url+'" target="_blank" rel="noopener">Source ↗</a></article>';
+ }).join('');
+ const el=document.getElementById('channelMap');
+ if(!el||!window.L){el.innerHTML='<div style="padding:18px;font-size:11px;color:#65716d">Map tiles are unavailable. Use the verified location register alongside this panel.</div>';return}
  if(channelMap){channelMap.remove();channelMap=null}
  channelMap=L.map(el,{scrollWheelZoom:false}).setView([-39.2,173.2],5);
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(channelMap);
  const colors={announced:COLORS.blue,listed:COLORS.teal,verify:COLORS.amber};
  channelPoints.forEach(p=>{
   const isAirport=String(p.account).includes('Auckland Duty Free');
-  const type=isAirport?'announced':String(p.signal||'').toLowerCase().includes('names anua')?'listed':'verify';
-  const marker=L.divIcon({className:'',html:'<span class="map-pin" style="display:block;background:'+colors[type]+'"></span>',iconSize:[13,13],iconAnchor:[6,6]});
+  const type=isAirport?'announced':'listed';
+  const marker=L.divIcon({className:'',html:'<span class="map-pin" style="display:block;background:'+colors[type]+'"></span>',iconSize:[12,12],iconAnchor:[6,6]});
   const popup='<strong>'+p.location+'</strong><br>'+p.channel+'<br><span style="color:#65746a">'+p.signal+'</span><br><a href="'+p.source_url+'" target="_blank" rel="noopener">Source</a>';
   L.marker([Number(p.latitude),Number(p.longitude)],{icon:marker}).addTo(channelMap).bindPopup(popup);
  });
- setTimeout(()=>channelMap.invalidateSize(),120);
- document.getElementById('channelCards').innerHTML=channelPoints.map(p=>{
-  const isAirport=String(p.account).includes('Auckland Duty Free');
-  const status=isAirport?'Announced range':'Retailer-listed';
-  return '<article class="channel-card"><div class="channel-card-head"><div><h4>'+p.location+'</h4><div class="meta">'+p.channel+' · '+p.city+'</div></div><span class="pill '+(isAirport?'p2':'confirmed')+'">'+status+'</span></div><p>'+p.opportunity+'</p><div class="meta"><b>Next check:</b> '+p.validation+'</div><a href="'+p.source_url+'" target="_blank" rel="noopener">View source ↗</a></article>';
- }).join('');
+ setTimeout(()=>channelMap.invalidateSize(),250);
 }
 function renderProducts(){
  const anua=products.filter(p=>p.brand==='ANUA');
@@ -180,7 +281,7 @@ function renderProducts(){
  const cats=[...new Set(products.map(p=>p.category))],brandCounts=brands.map((b,i)=>({label:b,backgroundColor:palette[i%palette.length],data:cats.map(cat=>new Set(products.filter(p=>p.brand===b&&p.category===cat).map(p=>p.product)).size)}));
  draw('assortmentChart','bar',{labels:cats,datasets:brandCounts},{plugins:{legend:{position:'bottom'}},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{precision:0},title:{display:true,text:'Captured distinct products'}}}});
 }
-async function init(){try{[accounts,prices,products]=await Promise.all([parseCSV('data/nz_account_landscape.csv'),parseCSV('data/nz_competitor_price_snapshot.csv'),parseCSV('data/sephora_nz_competitive_snapshot.csv')]);renderAccounts();renderPrices();renderProducts();document.getElementById('priorityFilter').addEventListener('change',renderAccountTable);document.getElementById('evidenceFilter').addEventListener('change',renderAccountTable);document.getElementById('skuFilter').addEventListener('change',renderPriceChart)}catch(e){document.getElementById('loadError').innerHTML='<div class="error">Dashboard data could not be loaded. Open this page through GitHub Pages or a local web server (not by double-clicking the HTML file). Details: '+e.message+'</div>';console.error(e)}}
+async function init(){try{[accounts,prices,products,channelPoints]=await Promise.all([parseCSV('data/nz_account_landscape.csv'),parseCSV('data/nz_competitor_price_snapshot.csv'),parseCSV('data/sephora_nz_competitive_snapshot.csv'),parseCSV('data/nz_channel_opportunity_map.csv')]);renderAccounts();renderPrices();renderUnitPriceChart();renderProducts();renderChannelMap();document.getElementById('priorityFilter').addEventListener('change',renderAccountTable);document.getElementById('evidenceFilter').addEventListener('change',renderAccountTable);document.getElementById('skuFilter').addEventListener('change',renderPriceChart)}catch(e){document.getElementById('loadError').innerHTML='<div class="error">Dashboard data could not be loaded. Open this page through GitHub Pages or a local web server (not by double-clicking the HTML file). Details: '+e.message+'</div>';console.error(e)}}
 init();
 </script>
 </body></html>
