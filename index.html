@@ -1,230 +1,157 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<title>ANUA | New Zealand Market Strategy</title>
-<meta name="description" content="A concise, evidence-led commercial strategy report on ANUA's New Zealand market opportunity.">
+<title>ANUA 뉴질랜드 시장 분석 | Market Intelligence</title>
+<meta name="description" content="ANUA 뉴질랜드 유통 채널, 가격 포지셔닝, 경쟁 구색 및 소비자 반응 신호 분석.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <style>
-:root{--ink:#202b27;--green:#173f34;--teal:#16836b;--blue:#4779b5;--amber:#c28b35;--red:#c75d58;--muted:#6d7772;--line:#dfe5e1;--soft:#f5f7f5;--white:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--white);color:var(--ink);font:14px/1.55 "DM Sans","Noto Sans KR",sans-serif}
-a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 64px));margin:auto}
-header{height:62px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);z-index:20}
-.head{height:100%;display:flex;align-items:center;justify-content:space-between;gap:28px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--green);font:800 11px Manrope,sans-serif;letter-spacing:.13em;white-space:nowrap}
-.brandmark{width:26px;height:26px;background:var(--green);color:white;display:grid;place-items:center;font-size:12px}
-nav{display:flex;gap:23px;align-items:center}nav a{font-size:10px;font-weight:700;letter-spacing:.08em;color:#64716b}nav a:hover{color:var(--teal)}
-.stamp{font-size:9px;color:var(--muted);white-space:nowrap;letter-spacing:.05em}
-main{padding:46px 0 54px}
-.kicker{font-size:9px;letter-spacing:.19em;text-transform:uppercase;font-weight:800;color:var(--teal)}
-h1,h2,h3,p{margin-top:0}
-h1{font:800 clamp(38px,5vw,62px)/1.02 Manrope,sans-serif;letter-spacing:-.065em;color:var(--green);max-width:830px;margin:13px 0 14px}
-.dek{font-family:"Noto Sans KR",sans-serif;color:#5d6963;font-size:13px;max-width:760px;margin:0 0 25px}
-.hero-meta{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:9px;letter-spacing:.07em;text-transform:uppercase}
-.thesis{margin:34px 0 44px;padding:20px 0;border-top:2px solid var(--green);border-bottom:1px solid #aeb9b2;display:grid;grid-template-columns:145px 1fr;gap:28px;align-items:start}
-.thesis-label{font-size:9px;letter-spacing:.15em;font-weight:800;color:var(--teal);text-transform:uppercase}
-.thesis p{font:600 19px/1.42 Manrope,"Noto Sans KR",sans-serif;letter-spacing:-.025em;color:var(--green);margin:0;max-width:880px}
-.thesis small{display:block;font:400 11px/1.6 "Noto Sans KR",sans-serif;color:var(--muted);margin-top:8px;letter-spacing:0}
-.section{margin:48px 0 0;scroll-margin-top:82px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;border-bottom:1px solid #aeb9b2;padding-bottom:12px;margin-bottom:19px}
-.section-no{font-size:9px;font-weight:800;letter-spacing:.16em;color:var(--teal)}
-h2{font:750 25px/1.15 Manrope,"Noto Sans KR",sans-serif;letter-spacing:-.04em;color:var(--green);margin:5px 0 0}
-.section-caption{font:400 10px/1.5 "Noto Sans KR",sans-serif;color:var(--muted);max-width:310px;text-align:right;margin:0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
-.panel{min-width:0;border-top:2px solid var(--green);padding:13px 0 14px}
-.panel h3{font:700 13px Manrope,"Noto Sans KR",sans-serif;color:var(--green);margin:0 0 3px}
-.panel .subhead{font:400 10px "Noto Sans KR",sans-serif;color:var(--muted);margin:0 0 12px}
-.chartbox{height:230px;position:relative}
-.chartbox.compact{height:205px}
-.chart-note{font:400 10px/1.55 "Noto Sans KR",sans-serif;color:var(--muted);border-top:1px solid var(--line);padding-top:9px;margin:10px 0 0}
-.finding{border-left:3px solid var(--teal);padding:3px 0 3px 13px;margin-top:13px}
-.finding b{font:700 11px Manrope,"Noto Sans KR",sans-serif;color:var(--green);display:block;margin-bottom:3px}
-.finding p{font:400 10px/1.55 "Noto Sans KR",sans-serif;color:#59665f;margin:0}
-.statline{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:19px 0 0}
-.stat{padding:13px 15px 13px 0;border-right:1px solid var(--line)}
-.stat:not(:first-child){padding-left:15px}.stat:last-child{border:0}
-.stat strong{font:800 25px/1 Manrope,sans-serif;color:var(--green);display:block}
-.stat span{display:block;font:600 9px/1.4 "Noto Sans KR",sans-serif;color:var(--muted);margin-top:6px}
-.wide-chart{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
-.table{width:100%;border-collapse:collapse;margin-top:5px}
-.table th{text-align:left;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#718078;background:var(--soft);padding:9px 10px}
-.table td{font:400 10px/1.45 "Noto Sans KR",sans-serif;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
-.table td:first-child{font-weight:700;color:var(--green)}
-.signal-list{border-top:1px solid var(--line)}
-.signal{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
-.signal strong{font:700 10px Manrope,"Noto Sans KR",sans-serif;color:var(--green)}
-.signal p{font:400 10px/1.5 "Noto Sans KR",sans-serif;color:#59665f;margin:0}
-.takeaway{margin-top:47px;background:var(--green);color:white;padding:25px 28px;display:grid;grid-template-columns:170px 1fr;gap:28px;align-items:start}
-.takeaway .kicker{color:#a9d7c8}
-.takeaway h2{font-size:23px;color:white;margin:5px 0 8px}
-.takeaway p{font:400 12px/1.65 "Noto Sans KR",sans-serif;color:#e0ebe5;margin:0;max-width:800px}
-.takeaway strong{color:#fff}
-.sources{border-top:1px solid var(--line);margin-top:29px;padding-top:13px;font:400 8px/1.7 "Noto Sans KR",sans-serif;color:#7a8580}
-.sources a{color:#4779b5;text-decoration:underline;text-underline-offset:2px}
-footer{border-top:1px solid var(--line);padding:15px 0 25px;color:#849089;font-size:9px}
-@media(max-width:850px){.wrap{width:min(100% - 38px,720px)}nav{gap:12px}nav a{font-size:9px}.stamp{display:none}.grid,.wide-chart{grid-template-columns:1fr}.section-caption{display:none}.thesis{grid-template-columns:1fr;gap:8px}.takeaway{grid-template-columns:1fr;gap:8px}}
-@media(max-width:560px){header{height:56px}.wrap{width:calc(100% - 30px)}nav{gap:10px}nav a{font-size:8px;letter-spacing:0}nav a:nth-child(3){display:none}.brand{font-size:9px;letter-spacing:.08em}main{padding-top:32px}h1{font-size:39px}.dek{font-size:12px}.section{margin-top:38px}.section-head{margin-bottom:13px}h2{font-size:21px}.chartbox{height:210px}.statline{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(3){grid-column:1/-1;border-top:1px solid var(--line);padding-left:0}.signal{grid-template-columns:100px 1fr}.takeaway{padding:21px 18px}}
+:root{--ink:#172b25;--green:#087f65;--green2:#dcefe8;--blue:#3478c8;--yellow:#e4a72d;--red:#d85b5b;--muted:#68756f;--line:#dfe6e2;--soft:#f6f8f7;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font:14px/1.65 "Noto Sans KR","DM Sans",sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 48px));margin:auto}
+header{height:58px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.97);z-index:10}
+.head{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);font:800 11px Manrope,sans-serif;letter-spacing:.08em;white-space:nowrap}
+.mark{width:25px;height:25px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px}
+nav{display:flex;gap:22px;align-items:center}nav a{font-size:11px;font-weight:700;color:#5d6b64}nav a:hover{color:var(--green)}
+.stamp{font-size:10px;color:var(--muted);white-space:nowrap}
+main{padding:42px 0 55px}.kicker,.section-no{font-size:10px;font-weight:800;letter-spacing:.13em;color:var(--green)}
+h1,h2,h3,p{margin-top:0}h1{font:800 clamp(36px,5vw,54px)/1.12 Manrope,"Noto Sans KR",sans-serif;letter-spacing:-.055em;color:var(--ink);margin:12px 0 14px;max-width:800px}
+.lead{font-size:15px;color:#53625b;max-width:800px;margin-bottom:26px}
+.hero-meta{display:flex;gap:18px;flex-wrap:wrap;font-size:10px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:18px}
+.thesis{display:grid;grid-template-columns:155px 1fr;gap:24px;padding:22px 0 24px;border-bottom:2px solid var(--ink);margin-bottom:38px}
+.thesis-label{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--green)}
+.thesis p{font-size:20px;line-height:1.5;font-weight:700;margin:0;color:var(--ink)}
+.thesis small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:7px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:24px 0 40px}
+.kpi{padding:15px 17px 15px 0;border-right:1px solid var(--line)}.kpi:not(:first-child){padding-left:17px}.kpi:last-child{border:0}
+.kpi strong{display:block;font:800 29px/1.2 Manrope,sans-serif;color:var(--green)}.kpi:nth-child(2) strong{color:var(--blue)}.kpi:nth-child(3) strong{color:var(--yellow)}.kpi:nth-child(4) strong{color:var(--red)}
+.kpi span{display:block;font-size:11px;font-weight:700;margin-top:4px}.kpi small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.section{margin:44px 0 0;scroll-margin-top:75px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;border-bottom:1px solid #aebbb4;padding-bottom:11px;margin-bottom:18px}
+h2{font:750 25px/1.25 Manrope,"Noto Sans KR",sans-serif;letter-spacing:-.035em;margin:4px 0 0}
+.section-caption{font-size:11px;color:var(--muted);margin:0;text-align:right;max-width:360px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.panel{min-width:0;padding:13px 0 14px;border-top:2px solid var(--ink)}
+.panel h3{font-size:14px;font-weight:800;margin:0 0 3px}.sub{font-size:10px;color:var(--muted);margin-bottom:10px}
+.chartbox{height:225px;position:relative}.chartbox.short{height:195px}
+.note{font-size:11px;color:#5e6b65;border-top:1px solid var(--line);padding-top:9px;margin:10px 0 0;line-height:1.65}
+.finding{margin:16px 0 0;padding:13px 16px;background:var(--soft);border-left:3px solid var(--green)}
+.finding b{display:block;font-size:11px;color:var(--green);margin-bottom:3px}.finding p{font-size:12px;margin:0;color:#3f4e47}
+.account-table,.data-table{width:100%;border-collapse:collapse;margin-top:5px}
+th{text-align:left;font-size:9px;letter-spacing:.04em;color:#64726b;background:var(--soft);padding:9px 10px}
+td{font-size:11px;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;color:var(--ink)}
+.status{display:inline-block;font-size:9px;font-weight:700;padding:2px 7px;border-radius:2px;background:var(--green2);color:var(--green)}
+.status.verify{background:#fff3d8;color:#9a6900}.status.pending{background:#fce8e8;color:#b34444}
+.channel-list{border-top:1px solid var(--line)}.channel{display:grid;grid-template-columns:145px 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.channel strong{font-size:11px}.channel p{font-size:11px;color:#526159;margin:0}
+.takeaway{margin-top:45px;background:var(--ink);color:white;padding:24px 27px;display:grid;grid-template-columns:175px 1fr;gap:25px}
+.takeaway .kicker{color:#8ed4bd}.takeaway h2{color:#fff;font-size:23px}.takeaway p{font-size:13px;color:#e1e9e5;margin:0}.takeaway strong{color:#fff}
+.sources{border-top:1px solid var(--line);margin-top:27px;padding-top:12px;font-size:9px;line-height:1.8;color:#78847e}
+.sources a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+footer{border-top:1px solid var(--line);padding:15px 0 25px;color:#78847e;font-size:10px}
+@media(max-width:760px){.wrap{width:calc(100% - 34px)}nav{gap:12px}nav a{font-size:10px}.stamp{display:none}.grid{grid-template-columns:1fr}.section-caption{display:none}.thesis{grid-template-columns:1fr;gap:7px}.takeaway{grid-template-columns:1fr;gap:8px}}
+@media(max-width:520px){header{height:auto;min-height:54px}.head{padding:9px 0;align-items:flex-start;flex-direction:column;gap:7px}nav{width:100%;justify-content:space-between;gap:7px}nav a{font-size:10px}main{padding-top:28px}h1{font-size:36px}.lead{font-size:13px}.kpis{grid-template-columns:1fr 1fr}.kpi{padding:12px 8px 12px 0}.kpi:not(:first-child){padding-left:10px}.kpi:nth-child(2){border-right:0}.kpi:nth-child(3){padding-left:0;border-top:1px solid var(--line)}.kpi:nth-child(4){border-top:1px solid var(--line)}.kpi strong{font-size:25px}.section{margin-top:35px}h2{font-size:21px}.chartbox{height:210px}.channel{grid-template-columns:110px 1fr;gap:9px}.account-table td,.account-table th{padding:8px 6px;font-size:10px}.takeaway{padding:20px 17px}}
 </style>
 </head>
 <body>
 <header><div class="wrap head">
-<a class="brand" href="#top"><span class="brandmark">A</span><span>ANUA / NZ INTELLIGENCE</span></a>
-<nav aria-label="Report sections"><a href="#market">MARKET</a><a href="#channels">CHANNELS</a><a href="#competition">COMPETITION</a><a href="#shopper">SHOPPER</a><a href="#conclusion">CONCLUSION</a></nav>
-<div class="stamp">RESEARCH SNAPSHOT · 21 DEC 2026</div>
+<a class="brand" href="#top"><span class="mark">A</span><span>ANUA · NZ MARKET INTELLIGENCE</span></a>
+<nav aria-label="보고서 메뉴"><a href="#market">시장·계정</a><a href="#pricing">가격·경쟁</a><a href="#shopper">소비자 신호</a><a href="#conclusion">핵심 결론</a></nav>
+<div class="stamp">조사 기준일 · 2026.12.21</div>
 </div></header>
 <main class="wrap" id="top">
 <section>
-<div class="kicker">Commercial strategy report / New Zealand</div>
-<h1>ANUA in New Zealand:<br>the next stage of growth</h1>
-<p class="dek">뉴질랜드 시장의 수요와 유통 구조를 바탕으로, ANUA의 현재 입지를 진단하고 다음 성장 기회를 도출한다.</p>
-<div class="hero-meta"><span>Market intelligence</span><span>Retail & channel strategy</span><span>Evidence-led assessment</span></div>
+<div class="kicker">COMMERCIAL MARKET REVIEW · NEW ZEALAND</div>
+<h1>ANUA 뉴질랜드 시장 분석</h1>
+<p class="lead">뉴질랜드의 유통 채널과 경쟁 상품을 비교해 ANUA의 현재 시장 위치를 진단하고, 기존 계정에서 성장할 수 있는 지점을 살펴봤습니다.</p>
+<div class="hero-meta"><span>시장·유통 조사</span><span>Retailer & competitor benchmarking</span><span>공개자료 기준 분석</span></div>
 </section>
-
 <section class="thesis">
-<div class="thesis-label">Executive thesis<br>핵심 판단</div>
-<div>
-<p>ANUA's next opportunity is not simply wider distribution. It is stronger productivity from existing retail presence, supported by selective channel expansion.</p>
-<small>이미 형성된 유통 기반을 먼저 성장시키고, 신규 채널은 기존 유통 파트너와의 역할 및 공급 구조를 확인한 뒤 확장하는 것이 합리적이다.</small>
-</div>
+<div class="thesis-label">핵심 판단<br>EXECUTIVE VIEW</div>
+<div><p>신규 입점 확대보다 기존 유통 채널의 SKU 생산성을 먼저 높여야 합니다.</p><small>온라인 노출은 이미 여러 계정에서 확인됩니다. 다음 단계는 실제 판매·재고 데이터를 통해 잘 팔리는 제품과 채널을 구분하고, 검증된 유통 경로 안에서 확장하는 것입니다.</small></div>
 </section>
+<div class="kpis">
+<div class="kpi"><strong>7</strong><span>검토 계정</span><small>뉴질랜드 리테일·유통 채널</small></div>
+<div class="kpi"><strong>4 / 7</strong><span>온라인 노출 확인</span><small>공개 브랜드·상품 페이지 기준</small></div>
+<div class="kpi"><strong>8.6%</strong><span>한국산 수입 비중</span><small>2025년 HS 330499 기준</small></div>
+<div class="kpi"><strong>NZ$16</strong><span>관찰 가격 차이</span><small>동일 Azelaic Serum 30ml 표본</small></div>
+</div>
 
 <section class="section" id="market">
-<div class="section-head"><div><div class="section-no">01 / MARKET CONTEXT</div><h2>A market with an established Korean supply base</h2></div><p class="section-caption">뉴질랜드 화장품 수입 흐름에서 한국의 위치</p></div>
-<div class="wide-chart">
-<div class="panel">
-<h3>New Zealand imports · HS 330499</h3><p class="subhead">2025 import value · US$ million</p>
-<div class="chartbox compact"><canvas id="importChart" role="img" aria-label="Korea accounted for 8.6 percent of New Zealand imports in HS 330499 in 2025"></canvas></div>
-<p class="chart-note">한국산 수입액 US$18.28m / 전체 US$213.03m. HS 330499는 화장품·스킨케어 관련 광범위한 통관 품목군으로, 순수 스킨케어 시장이나 ANUA 매출을 의미하지 않는다.</p>
+<div class="section-head"><div><div class="section-no">01 / MARKET & ACCOUNTS</div><h2>기존 유통 기반은 이미 형성돼 있습니다</h2></div><p class="section-caption">한국산 수입 흐름과 ANUA의 온라인 계정 노출을 함께 확인</p></div>
+<div class="grid">
+<div class="panel"><h3>뉴질랜드 화장품 관련 수입에서 한국의 비중</h3><p class="sub">2025년 HS 330499 수입액 · 전체 대비 비중</p><div class="chartbox short"><canvas id="importChart" role="img" aria-label="2025년 뉴질랜드 HS330499 수입액 중 한국 비중 8.6퍼센트"></canvas></div><p class="note">한국산 약 US$18.3m / 전체 약 US$213.0m. 한국은 확인 가능한 공급국 중 의미 있는 비중을 차지합니다. 단, HS 330499는 광범위한 화장품 품목 코드로 순수 스킨케어 시장이나 ANUA 매출을 뜻하지 않습니다.</p></div>
+<div class="panel"><h3>ANUA 온라인 노출 계정</h3><p class="sub">검토한 7개 계정 중 공개 리스팅 확인 현황</p><div class="chartbox short"><canvas id="footprintChart" role="img" aria-label="7개 계정 중 4개 온라인 리스팅 확인, 3개는 추가 확인 필요"></canvas></div><p class="note">온라인 브랜드·상품 페이지에서 확인한 결과입니다. 실제 매장별 입점, 판매량, 재고 보유를 확인한 수치는 아닙니다.</p></div>
 </div>
-<div>
-<div class="statline">
-<div class="stat"><strong>US$213m</strong><span>Total imports<br>전체 수입액</span></div>
-<div class="stat"><strong>US$18.3m</strong><span>From Korea<br>한국산 수입액</span></div>
-<div class="stat"><strong>8.6%</strong><span>Korea share<br>한국 비중</span></div>
-</div>
-<div class="finding"><b>What it means</b><p>한국산 제품은 이미 뉴질랜드 수입 시장에서 의미 있는 공급 기반을 갖고 있다. ANUA의 과제는 시장을 새로 만드는 것보다 현지 채널 안에서 브랜드 선택 이유를 강화하는 데 있다.</p></div>
-</div>
-</div>
+<table class="account-table">
+<thead><tr><th>계정</th><th>채널 역할</th><th>확인 결과</th><th>핵심 확인 사항</th></tr></thead>
+<tbody>
+<tr><td>Chemist Warehouse / Ultra Beauty</td><td>대중형 약국·뷰티</td><td><span class="status">온라인 확인</span></td><td>매장별 ranging, 핵심 SKU sell-out 및 재고</td></tr>
+<tr><td>Farmers</td><td>백화점·뷰티</td><td><span class="status">온라인 확인</span></td><td>브랜드 구색, PDP 유입·전환, 행사 효과</td></tr>
+<tr><td>Sephora NZ</td><td>프레스티지 뷰티</td><td><span class="status">온라인 확인</span></td><td>히어로 SKU 노출, 리뷰, 전환 및 재고</td></tr>
+<tr><td>K-Beauty Shop NZ</td><td>K-Beauty 전문 온라인몰</td><td><span class="status">온라인 확인</span></td><td>판매 속도, 재고 회전, 공급 경로</td></tr>
+<tr><td>W Cosmetics NZ</td><td>전문 뷰티 리테일</td><td><span class="status verify">추가 검증</span></td><td>현재 SKU·매장 범위 및 유통 주체</td></tr>
+<tr><td>Kiss & Makeup</td><td>독립 전문 리테일</td><td><span class="status verify">추가 검증</span></td><td>실판매 SKU, 공급처 및 계정 적합성</td></tr>
+<tr><td>HIKOCO</td><td>K-Beauty 전문 체인</td><td><span class="status pending">미확인</span></td><td>현재 ANUA 취급 여부와 바이어 경로</td></tr>
+</tbody></table>
+<div class="finding"><b>사업적 시사점</b><p>계정 수를 늘리는 것보다 이미 노출이 확인된 4개 계정의 SKU별 판매·재고·전환 데이터를 먼저 확보하는 편이 우선입니다. 미확인 계정은 현재 취급 여부와 기존 공급 관계를 확인한 뒤 접근해야 합니다.</p></div>
 </section>
 
-<section class="section" id="channels">
-<div class="section-head"><div><div class="section-no">02 / ROUTE TO MARKET</div><h2>Build on the footprint already in place</h2></div><p class="section-caption">신규 유통사 발굴보다 기존 유통 관계와 채널 생산성 확인이 우선</p></div>
+<section class="section" id="pricing">
+<div class="section-head"><div><div class="section-no">02 / PRICE & COMPETITIVE POSITION</div><h2>같은 제품도 판매처에 따라 가격 차이가 큽니다</h2></div><p class="section-caption">동일 제품·용량 기준으로 가격을 비교하고 프로모션 맥락을 확인</p></div>
 <div class="grid">
-<div class="panel">
-<h3>Retail presence reviewed</h3><p class="subhead">Public online evidence · account review sample</p>
-<div class="chartbox compact"><canvas id="footprintChart" role="img" aria-label="Four of seven reviewed retail accounts have confirmed online ANUA presence"></canvas></div>
-<p class="chart-note">검토한 7개 리테일 계정 중 4곳에서 온라인 ANUA 상품 또는 브랜드 노출을 확인했다. 온라인 리스팅은 매장별 입점이나 판매 실적을 의미하지 않는다.</p>
+<div class="panel"><h3>Azelaic Acid Serum · 30ml</h3><p class="sub">ANUA 온라인 표시 가격 · NZD</p><div class="chartbox"><canvas id="priceChart" role="img" aria-label="ANUA Azelaic Serum 30ml 판매처별 가격 비교"></canvas></div><p class="note">Sihaa Skin NZ$33(세일가), Chemist Warehouse NZ$34.99, W Cosmetics NZ$46, Da Beauty Fashion NZ$49. 관찰 최저·최고가 차이는 NZ$16입니다. 가격 차이만으로 마진이나 실제 판매가를 판단할 수는 없습니다.</p></div>
+<div class="panel"><h3>Farmers의 K-Beauty 온라인 구색</h3><p class="sub">브랜드 페이지에 표시된 상품 수 · 개</p><div class="chartbox"><canvas id="assortmentChart" role="img" aria-label="Farmers 온라인 브랜드 페이지별 K-Beauty 상품 수 비교"></canvas></div><p class="note">ANUA 11개, Beauty of Joseon 25개, Medicube 35개, COSRX 31개. 온라인 상품 수 기준이며 매장 진열이나 판매량은 아닙니다.</p></div>
 </div>
-<div class="panel">
-<h3>Channel roles are different</h3><p class="subhead">Where each channel can contribute</p>
-<div class="signal-list">
-<div class="signal"><strong>Mass pharmacy</strong><p><b>Chemist Warehouse / Ultra Beauty</b> — 폭넓은 고객 접근과 편의성. 히어로 SKU의 재고 가용성과 가격 경쟁력이 중요하다.</p></div>
-<div class="signal"><strong>Department store</strong><p><b>Farmers</b> — 피부 고민별 탐색 구조와 프로모션. 제품을 성분보다 고객 니즈와 루틴 중심으로 제안할 여지가 있다.</p></div>
-<div class="signal"><strong>Prestige beauty</strong><p><b>Sephora NZ</b> — 제품 콘텐츠, 리뷰, 검색 노출과 상세페이지 전환이 핵심 경쟁 지점이다.</p></div>
-<div class="signal"><strong>K-beauty specialist</strong><p><b>W Cosmetics / K-Beauty Shop</b> — 전문 상담, 신제품 발견, 루틴 제안과 롱테일 SKU에 적합하다.</p></div>
-</div>
-</div>
-</div>
-<div class="finding"><b>Route-to-market implication</b><p>Frostbland는 2026년 7월 ANUA의 호주·뉴질랜드 공식 유통 파트너십을 발표했다. W Cosmetics 역시 자사 페이지에서 뉴질랜드 공식 유통사라고 표기하고 있어, 신규 거래선 접촉 전 실제 계약 범위·계정 소유권·공급 경로를 먼저 대조해야 한다. 유통 구조를 우회하는 접근은 피해야 한다.</p></div>
-</section>
-
-<section class="section" id="competition">
-<div class="section-head"><div><div class="section-no">03 / COMPETITIVE POSITION</div><h2>Win on assortment clarity, not price alone</h2></div><p class="section-caption">가격과 상품 구색은 리테일러별 운영 방식에 맞춰 해석</p></div>
-<div class="grid">
-<div class="panel">
-<h3>Azelaic Serum · 30ml</h3><p class="subhead">Observed ANUA online prices · NZD</p>
-<div class="chartbox"><canvas id="priceChart" role="img" aria-label="ANUA Azelaic Acid serum 30ml observed prices by New Zealand retailer"></canvas></div>
-<p class="chart-note">Sihaa Skin 가격은 세일가. Chemist Warehouse는 NZ$45 기준가가 별도 표시된 NZ$34.99 관찰가. 판매처 간 가격 차이는 프로모션 상태를 분리해 해석해야 한다.</p>
-</div>
-<div class="panel">
-<h3>Farmers · Korean beauty assortment</h3><p class="subhead">Products shown on retailer brand pages · items</p>
-<div class="chartbox"><canvas id="assortmentChart" role="img" aria-label="Farmers Korean beauty brand assortment counts"></canvas></div>
-<p class="chart-note">ANUA 11개, Beauty of Joseon 25개, Medicube 35개, COSRX 31개. 온라인 브랜드 페이지의 상품 수이며 매장 진열 수나 판매량은 아니다.</p>
-</div>
-</div>
-<div class="finding"><b>Commercial read</b><p>ANUA가 모든 채널에서 최저가를 지향할 필요는 없다. 약국 채널에서는 핵심 SKU의 접근성과 가격 신뢰를, Farmers에서는 니즈 기반 구색을, Sephora에서는 상세페이지 콘텐츠와 프리미엄 제품 경험을 각각 강화하는 편이 더 설득력 있다.</p></div>
+<div class="finding"><b>가격·구색 인사이트</b><p>ANUA가 모든 판매처에서 최저가를 맞추기보다 채널별 역할에 맞춰 가격 신뢰와 상품 구색을 관리할 필요가 있습니다. 약국형 채널은 핵심 SKU의 가격·재고, Farmers는 피부 고민별 구색, Sephora는 프리미엄 콘텐츠와 상세페이지 경쟁력이 중요합니다.</p></div>
 </section>
 
 <section class="section" id="shopper">
-<div class="section-head"><div><div class="section-no">04 / SHOPPER SIGNALS</div><h2>Product interest is visible — conversion is not</h2></div><p class="section-caption">Sephora NZ 공개 상품 페이지에서 확인한 제품별 반응 지표</p></div>
+<div class="section-head"><div><div class="section-no">03 / SHOPPER SIGNALS</div><h2>Sephora에서는 PDRN 제품의 리뷰 노출이 두드러집니다</h2></div><p class="section-caption">공개 상품 페이지의 평점·리뷰 수를 제품 관심의 참고 신호로 활용</p></div>
 <div class="grid">
-<div class="panel">
-<h3>ANUA product review visibility</h3><p class="subhead">Visible review counts · Sephora NZ snapshot</p>
-<div class="chartbox"><canvas id="reviewChart" role="img" aria-label="ANUA product review counts at Sephora NZ"></canvas></div>
-<p class="chart-note">PDRN Hydrating Capsule Mist가 155개로 표본 내 가장 많은 리뷰를 보유한다. 리뷰 수는 판매량이나 뉴질랜드 소비자만의 평가 표본이 아니다.</p>
-</div>
-<div class="panel">
-<h3>Ratings across selected hero products</h3><p class="subhead">Displayed rating · out of 5</p>
-<table class="table">
-<thead><tr><th>Product</th><th>Rating</th><th>Reviews</th></tr></thead>
-<tbody>
-<tr><td>PDRN Capsule Mist</td><td>4.7</td><td>155</td></tr>
-<tr><td>PDRN Moisturizing Cream</td><td>4.7</td><td>110</td></tr>
-<tr><td>Azelaic Acid Serum</td><td>4.7</td><td>101</td></tr>
-<tr><td>Niacinamide TXA Serum</td><td>4.5</td><td>88</td></tr>
-<tr><td>Rice 70 Glow Milky Toner</td><td>4.6</td><td>57</td></tr>
-<tr><td>Heartleaf Cleansing Foam</td><td>4.6</td><td>38</td></tr>
-</tbody></table>
-<div class="finding"><b>Product implication</b><p>PDRN 제품군은 페이지 내 리뷰 가시성이 높다. 재고와 판매 데이터로 수요를 검증한 뒤, 해당 제품군을 중심으로 콘텐츠·루틴 제안·프로모션 효율을 평가할 가치가 있다.</p></div>
-</div>
+<div class="panel"><h3>ANUA 제품별 리뷰 수</h3><p class="sub">Sephora NZ 상품 페이지 표시 기준</p><div class="chartbox"><canvas id="reviewChart" role="img" aria-label="Sephora NZ ANUA 제품별 공개 리뷰 수"></canvas></div><p class="note">PDRN Hydrating Capsule Mist가 155개로 조사 표본 중 가장 많았습니다. 리뷰 수는 판매량이나 뉴질랜드 소비자만의 평가를 의미하지 않습니다.</p></div>
+<div class="panel"><h3>상품 반응 지표</h3><p class="sub">표시 평점 및 리뷰 수</p><table class="data-table"><thead><tr><th>제품</th><th>평점</th><th>리뷰</th></tr></thead><tbody>
+<tr><td>PDRN Capsule Mist</td><td>4.7 / 5</td><td>155</td></tr><tr><td>PDRN Moisturizing Cream</td><td>4.7 / 5</td><td>110</td></tr><tr><td>Azelaic Acid Serum</td><td>4.7 / 5</td><td>101</td></tr><tr><td>Niacinamide TXA Serum</td><td>4.5 / 5</td><td>88</td></tr><tr><td>Rice 70 Glow Milky Toner</td><td>4.6 / 5</td><td>57</td></tr><tr><td>Heartleaf Cleansing Foam</td><td>4.6 / 5</td><td>38</td></tr>
+</tbody></table><div class="finding"><b>제품 전략 시사점</b><p>PDRN 제품군은 상품 페이지에서 상대적으로 높은 리뷰 가시성을 보입니다. 우선 검토할 히어로 SKU 후보로 삼되, 실제 확대 여부는 판매량·재고 회전·반품률로 검증해야 합니다.</p></div></div>
 </div>
 </section>
 
 <section class="section" id="conclusion">
-<div class="section-head"><div><div class="section-no">05 / STRATEGIC CONCLUSION</div><h2>Defend the base. Expand with evidence.</h2></div><p class="section-caption">현재 확인된 사실과 아직 검증이 필요한 영역을 구분</p></div>
-<div class="grid">
-<div class="panel">
-<h3>What the evidence supports</h3>
-<div class="signal-list">
-<div class="signal"><strong>Established presence</strong><p>ANUA는 뉴질랜드 온라인 리테일 여러 곳에서 확인된다. 기존 계정의 SKU별 생산성 개선이 우선 과제다.</p></div>
-<div class="signal"><strong>Channel-specific play</strong><p>약국·백화점·프레스티지·K-Beauty 전문점은 고객과 구매 맥락이 다르다. 동일한 구색과 메시지를 반복하기보다 채널별 역할을 명확히 해야 한다.</p></div>
-<div class="signal"><strong>Partner alignment</strong><p>공식 유통 파트너십 관련 공개 정보가 존재한다. 계정 확장은 공급 권한과 기존 파트너 관계 확인을 전제로 해야 한다.</p></div>
+<div class="section-head"><div><div class="section-no">04 / CONCLUSION</div><h2>성장은 유통 확대보다 판매 생산성 검증에서 시작됩니다</h2></div></div>
+<div class="channel-list">
+<div class="channel"><strong>01 · 기존 계정</strong><p>4개 온라인 확인 계정의 SKU별 주간 판매량, 매장별 취급, 재고 및 품절 데이터를 우선 확보합니다.</p></div>
+<div class="channel"><strong>02 · 채널별 실행</strong><p>약국형은 핵심 SKU 가용성, Farmers는 니즈 기반 구색, Sephora는 PDP·리뷰·콘텐츠, 전문점은 제품 발견과 루틴 제안에 집중합니다.</p></div>
+<div class="channel"><strong>03 · 유통 경로</strong><p>Frostbland의 AU·NZ 파트너십 발표와 리테일러의 유통 관련 표기를 대조해 계정 소유권·공급 범위·계약 조건을 확인한 뒤 신규 확장을 검토합니다.</p></div>
 </div>
-</div>
-<div class="panel">
-<h3>What still needs validation</h3>
-<div class="signal-list">
-<div class="signal"><strong>Sell-out</strong><p>주간 SKU 판매량, 재고, 매장별 입점 및 품절 데이터가 없어 실제 판매 성과는 판단할 수 없다.</p></div>
-<div class="signal"><strong>Economics</strong><p>도매가, 유통 마진, 물류비, 프로모션 분담금이 없어 채널별 수익성은 계산할 수 없다.</p></div>
-<div class="signal"><strong>Distribution</strong><p>유통 계약 범위와 계정별 공급 주체를 확인해야 신규 거래선 기회를 중복 없이 판단할 수 있다.</p></div>
-</div>
-</div>
-</div>
-<div class="takeaway">
-<div><div class="kicker">Bottom line</div><h2>Growth should be earned by productivity.</h2></div>
-<p>ANUA의 뉴질랜드 성장 전략은 <strong>기존 리테일 계정의 판매·재고 데이터를 확보해 히어로 SKU와 채널별 기회를 찾고, 확인된 유통 구조 안에서 선택적으로 확장하는 것</strong>이다. 공개 리스팅과 리뷰는 출발점일 뿐이며, 최종 투자 판단은 sell-out·마진·재고 회전 데이터로 내려야 한다.</p>
-</div>
-</section>
-
-<div class="sources">
-<strong>Sources & evidence:</strong>
-<a href="https://wits.worldbank.org/" target="_blank" rel="noopener">World Bank WITS / UN Comtrade</a> (2025 HS 330499 imports);
-<a href="https://www.chemistwarehouse.co.nz/ultra-beauty/7936/anua" target="_blank" rel="noopener">Chemist Warehouse</a>;
-<a href="https://www.farmers.co.nz/brand/anua" target="_blank" rel="noopener">Farmers</a>;
-<a href="https://www.sephora.nz/brands/anua/skincare/korean-beauty" target="_blank" rel="noopener">Sephora NZ</a>;
-<a href="https://www.wcosmetics.co.nz/" target="_blank" rel="noopener">W Cosmetics</a>;
-<a href="https://www.epa.govt.nz/news-and-alerts/latest-news/cosmetic-products-rule-changes-started-from-1-january-2026/" target="_blank" rel="noopener">NZ EPA cosmetics rules</a>.
-Data snapshot: 21 Dec 2026. Market trade code is a broad import proxy; public product listings, prices, assortment counts, ratings and reviews are dynamic observations, not audited sales or market-share data. Price observations are promotion-sensitive. Distributor scope and account ownership require direct confirmation.
-</div>
+<div class="takeaway"><div><div class="kicker">COMMERCIAL TAKEAWAY</div><h2>기존 계정의 성과를 먼저 숫자로 확인</h2></div><p>현재 공개 자료는 ANUA의 유통 노출과 가격·상품 반응을 보여주지만, 매출과 수익성을 증명하지는 않습니다. <strong>SKU별 sell-out, 재고, 프로모션 분담, 채널 마진</strong>을 확보해야 어떤 제품과 채널에 투자할지 결정할 수 있습니다.</p></div>
+<div class="sources"><b>주요 출처</b><br>
+<a href="https://wits.worldbank.org/trade/comtrade/en/country/NZL/year/2025/tradeflow/Imports/partner/ALL/product/330499" target="_blank" rel="noopener">World Bank WITS / UN Comtrade</a> ·
+<a href="https://www.chemistwarehouse.co.nz/ultra-beauty/7936/anua" target="_blank" rel="noopener">Chemist Warehouse</a> ·
+<a href="https://www.farmers.co.nz/brand/anua" target="_blank" rel="noopener">Farmers</a> ·
+<a href="https://www.sephora.nz/brands/anua" target="_blank" rel="noopener">Sephora NZ</a> ·
+<a href="https://wcosmetics.co.nz/collections/anua" target="_blank" rel="noopener">W Cosmetics</a> ·
+<a href="https://frostbland.com.au/author/frost-admin/" target="_blank" rel="noopener">Frostbland</a> ·
+<a href="https://www.nzpost.co.nz/about-us/media-centre/media-release/retail-spend-online-fuelled-by-strong-domestic-spending" target="_blank" rel="noopener">NZ Post</a> ·
+<a href="https://www.epa.govt.nz/news-and-alerts/latest-news/cosmetic-products-rule-changes-started-from-1-january-2026/" target="_blank" rel="noopener">NZ EPA</a>.
+<br>조사 기준일: 2026.12.21. 공개 온라인 자료 스냅샷이며 가격·구색·리뷰는 변동될 수 있습니다. HS 330499는 광범위한 수입 품목 코드입니다. 실제 매출·시장점유율·마진은 확인되지 않았습니다. 세부 Source ID와 방법론은 저장소의 `sources/source_log.md`를 참고하세요.</div>
 </main>
-<footer><div class="wrap">ANUA / NZ INTELLIGENCE · Commercial market assessment · Prepared 21 December 2026</div></footer>
+<footer><div class="wrap">ANUA · NEW ZEALAND MARKET INTELLIGENCE　|　시장 조사 및 상업적 분석</div></footer>
 <script>
-const green="#16836b",blue="#4779b5",amber="#c28b35",red="#c75d58",grey="#cbd4ce",ink="#5f6d66",grid="#e8ede9";
-Chart.defaults.font.family='"DM Sans","Noto Sans KR",sans-serif';
-Chart.defaults.font.size=10;Chart.defaults.color=ink;
-Chart.defaults.plugins.legend.labels.usePointStyle=true;
-Chart.defaults.plugins.legend.labels.boxWidth=8;
-const common={responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{padding:16}},tooltip:{backgroundColor:"#173f34",padding:10,displayColors:false}},scales:{x:{grid:{color:grid},border:{display:false},ticks:{font:{size:9}}},y:{grid:{display:false},border:{display:false},ticks:{font:{size:9}}}}};
-new Chart(document.getElementById("importChart"),{type:"doughnut",data:{labels:["South Korea","Other origins"],datasets:[{data:[8.6,91.4],backgroundColor:[green,grey],borderWidth:0,hoverOffset:3}]},options:{responsive:true,maintainAspectRatio:false,cutout:"72%",plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>c.label+": "+c.parsed.toFixed(1)+"%"}}}}});
-new Chart(document.getElementById("footprintChart"),{type:"doughnut",data:{labels:["Confirmed online presence","Not confirmed in reviewed sources"],datasets:[{data:[4,3],backgroundColor:[green,grey],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:"70%",plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>c.label+": "+c.parsed+" accounts"}}}}});
-new Chart(document.getElementById("priceChart"),{type:"bar",data:{labels:["Sihaa Skin · sale","Chemist Warehouse","W Cosmetics","Da Beauty Fashion"],datasets:[{data:[33,34.99,46,49],backgroundColor:[amber,blue,green,green],borderRadius:0,barThickness:18}]},options:{...common,indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>"NZ$"+c.parsed.x.toFixed(2)}}},scales:{x:{min:0,max:55,grid:{color:grid},border:{display:false},ticks:{callback:v=>"$"+v}},y:{grid:{display:false},border:{display:false}}}}});
-new Chart(document.getElementById("assortmentChart"),{type:"bar",data:{labels:["ANUA","Beauty of Joseon","Medicube","COSRX"],datasets:[{data:[11,25,35,31],backgroundColor:[green,grey,blue,grey],borderRadius:0,barThickness:22}]},options:{...common,indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.x+" products"}}},scales:{x:{min:0,max:40,grid:{color:grid},border:{display:false},ticks:{stepSize:10}},y:{grid:{display:false},border:{display:false}}}}});
-new Chart(document.getElementById("reviewChart"),{type:"bar",data:{labels:["PDRN Capsule Mist","PDRN Moisturizing Cream","Azelaic Acid Serum","Niacinamide TXA Serum","Rice 70 Milky Toner","Heartleaf Cleansing Foam"],datasets:[{data:[155,110,101,88,57,38],backgroundColor:[amber,green,green,grey,grey,grey],borderRadius:0,barThickness:14}]},options:{...common,indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.x+" visible reviews"}}},scales:{x:{min:0,max:180,grid:{color:grid},border:{display:false},ticks:{stepSize:50}},y:{grid:{display:false},border:{display:false},ticks:{font:{size:8}}}}}});
+const C={green:"#087f65",blue:"#3478c8",yellow:"#e4a72d",red:"#d85b5b",grey:"#d8dfdb",ink:"#68756f",grid:"#e8eeea"};
+Chart.defaults.font.family='"Noto Sans KR","DM Sans",sans-serif';Chart.defaults.font.size=10;Chart.defaults.color=C.ink;
+Chart.defaults.plugins.legend.labels.usePointStyle=true;Chart.defaults.plugins.legend.labels.boxWidth=8;
+const base={responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{padding:13}},tooltip:{backgroundColor:"#172b25",padding:9,displayColors:false}},scales:{x:{grid:{color:C.grid},border:{display:false},ticks:{font:{size:9}}},y:{grid:{display:false},border:{display:false},ticks:{font:{size:9}}}}};
+new Chart(document.getElementById("importChart"),{type:"doughnut",data:{labels:["한국산","기타 국가"],datasets:[{data:[8.6,91.4],backgroundColor:[C.green,C.grey],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:"70%",plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>c.label+": "+c.parsed.toFixed(1)+"%"}}}}});
+new Chart(document.getElementById("footprintChart"),{type:"doughnut",data:{labels:["온라인 노출 확인","추가 확인 필요"],datasets:[{data:[4,3],backgroundColor:[C.green,C.yellow],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:"70%",plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>c.label+": "+c.parsed+"개 계정"}}}}});
+new Chart(document.getElementById("priceChart"),{type:"bar",data:{labels:["Sihaa Skin · 세일","Chemist Warehouse","W Cosmetics","Da Beauty Fashion"],datasets:[{data:[33,34.99,46,49],backgroundColor:[C.yellow,C.blue,C.green,C.red],barThickness:20}]},options:{...base,indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>"NZ$"+c.parsed.x.toFixed(2)}}},scales:{x:{min:0,max:55,grid:{color:C.grid},border:{display:false},ticks:{callback:v=>"$"+v}},y:{grid:{display:false},border:{display:false}}}}});
+new Chart(document.getElementById("assortmentChart"),{type:"bar",data:{labels:["ANUA","Beauty of Joseon","Medicube","COSRX"],datasets:[{data:[11,25,35,31],backgroundColor:[C.green,C.blue,C.yellow,C.red],barThickness:21}]},options:{...base,indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.x+"개 상품"}}},scales:{x:{min:0,max:40,grid:{color:C.grid},border:{display:false},ticks:{stepSize:10}},y:{grid:{display:false},border:{display:false}}}}});
+new Chart(document.getElementById("reviewChart"),{type:"bar",data:{labels:["PDRN Capsule Mist","PDRN Moisturizing Cream","Azelaic Acid Serum","Niacinamide TXA Serum","Rice 70 Milky Toner","Heartleaf Cleansing Foam"],datasets:[{data:[155,110,101,88,57,38],backgroundColor:[C.green,C.blue,C.blue,C.yellow,C.grey,C.grey],barThickness:15}]},options:{...base,indexAxis:"y",plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.x+"개 리뷰"}}},scales:{x:{min:0,max:180,grid:{color:C.grid},border:{display:false},ticks:{stepSize:50}},y:{grid:{display:false},border:{display:false},ticks:{font:{size:9}}}}}});
 </script>
-</body>
-</html>
+</body></html>
