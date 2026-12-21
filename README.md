@@ -1,40 +1,46 @@
 # ANUA | New Zealand Market Expansion
 
-A research-led go-to-market project assessing how ANUA, a Korean skincare brand, could build awareness, distribution, and sustainable retail sales in New Zealand.
+A research-led commercial market development project assessing ANUA's existing New Zealand presence and identifying evidence-based opportunities to improve reach, channel performance, assortment, pricing and customer engagement.
 
 ## Project objective
 
-Develop an evidence-based market-entry recommendation for ANUA in New Zealand, combining:
-- Market and category research
-- Competitor and channel mapping
-- Retailer and distributor prospecting
-- Product, pricing, and assortment analysis
-- Regulatory and operational considerations
-- A practical launch plan with measurable KPIs
+ANUA is already visible across several New Zealand retail and e-commerce channels. This project therefore does **not** assume a greenfield market entry. It examines the current footprint and asks where the next stage of growth could come from.
+
+The project combines:
+- Market and import-flow research
+- Retailer and channel mapping
+- Competitor and price benchmarking
+- Product assortment and hero-SKU analysis
+- Consumer/category research
+- Regulatory and operational readiness
+- Commercial recommendations and a 90-day activation plan
 
 ## Why this project
 
-The project connects commercial analysis, retail operations, international market research, and practical automation. It is designed as a portfolio case study—not as an official ANUA plan or representation.
+The case study connects commercial analysis, retail operations, international market research and practical automation. It demonstrates how to turn public market signals into structured business recommendations.
+
+This is independent portfolio research—not an official ANUA strategy or representation.
 
 ## Research principles
 
 1. Separate verified facts from estimates and hypotheses.
 2. Cite primary sources wherever possible.
-3. Record source URLs and access dates in the research files.
-4. Do not imply ANUA has approved, authorized, or participated in this project.
-5. Treat regulatory notes as research prompts, not legal advice.
+3. Record source URLs and access dates in `sources/source_log.md`.
+4. Treat retailer listings as evidence of availability, not proof of sales or market share.
+5. Do not imply ANUA has approved, authorized or participated in this project.
+6. Treat regulatory notes as research prompts, not legal advice.
 
 ## Workstreams
 
 | Workstream | Key question | Deliverable |
 |---|---|---|
-| Market landscape | Is New Zealand attractive for Korean skincare? | Market overview and demand signals |
-| Consumer & category | Which customer segments and needs are relevant? | Segment hypotheses and evidence |
-| Competitive landscape | How is ANUA positioned against alternatives? | Brand/product/channel comparison |
-| Channel strategy | Where could ANUA realistically be sold? | Retailer, marketplace and distributor longlist |
-| Commercial model | What assortment and pricing could work? | Indicative price architecture and scenarios |
-| Readiness | What must be checked before import and sale? | Regulatory and operational checklist |
-| Go-to-market | What should happen first? | 90-day pilot and KPI framework |
+| Market landscape | What does the NZ category and import context indicate? | Market overview and demand signals |
+| Consumer & category | Which customer needs and purchase barriers matter? | Segment hypotheses and evidence |
+| Competitor benchmark | How does ANUA compare on price, assortment and positioning? | SKU and channel comparison |
+| Channel strategy | Where is ANUA present and where are the gaps? | Retail footprint and opportunity map |
+| Commercial model | Which assortment and price points make sense? | Price architecture and scenario model |
+| Readiness | What must be checked before products are imported or promoted? | Regulatory/operational checklist |
+| Go-to-market | What should be tested first? | 90-day activation plan and KPIs |
 
 ## Repository structure
 
@@ -46,8 +52,7 @@ The project connects commercial analysis, retail operations, international marke
 │   ├── 02_consumer_and_category.md
 │   ├── 03_competitor_benchmark.md
 │   ├── 04_channel_prospecting.md
-│   ├── 05_regulatory_readiness.md
-│   └── 06_pricing_and_unit_economics.md
+│   └── 05_regulatory_readiness.md
 ├── strategy/
 │   ├── go_to_market_strategy.md
 │   └── 90_day_launch_plan.md
@@ -57,10 +62,12 @@ The project connects commercial analysis, retail operations, international marke
     └── source_log.md
 ```
 
-## Status
+## Current status
 
-**Phase 1 — Research foundation.** The first milestone is to validate category demand, map the competitive set, and identify credible channel opportunities before making a launch recommendation.
+**Phase 1 — Market and channel baseline.** Initial desk research confirms visible ANUA listings across multiple NZ-facing retailers, including Sephora NZ and specialist K-beauty stores. A retailer page also describes W Cosmetics as the official NZ distributor; that claim should be independently confirmed before commercial reliance.
+
+The next milestone is a SKU-level price and assortment benchmark, followed by competitor mapping and a prioritized growth opportunity assessment.
 
 ## Disclaimer
 
-Independent educational and portfolio research. ANUA, its trademarks, and product names belong to their respective owners. No affiliation, endorsement, or authorization is claimed.
+Independent educational and portfolio research. ANUA, its trademarks and product names belong to their respective owners. No affiliation, endorsement or authorization is claimed.
