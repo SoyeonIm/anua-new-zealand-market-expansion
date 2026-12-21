@@ -74,3 +74,8 @@ The next milestone is a SKU-level price and assortment benchmark, followed by co
 ## Disclaimer
 
 Independent educational and portfolio research. ANUA, its trademarks and product names belong to their respective owners. No affiliation, endorsement or authorization is claimed.
+
+
+## Latest strategy work
+- `strategy/10_nz_shopper_insight_conversion_strategy.md` — NZ shopper insight, guided discovery, retailer activation and measurement plan.
+- `data/consumer_signal_evidence.csv` — traceable evidence table with confidence and limitations.
