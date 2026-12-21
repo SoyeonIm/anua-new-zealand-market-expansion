@@ -79,3 +79,12 @@ Independent educational and portfolio research. ANUA, its trademarks and product
 ## Latest strategy work
 - `strategy/10_nz_shopper_insight_conversion_strategy.md` — NZ shopper insight, guided discovery, retailer activation and measurement plan.
 - `data/consumer_signal_evidence.csv` — traceable evidence table with confidence and limitations.
+
+
+## Commercial workstreams
+- **Shopper & Product Insights for Account Growth** — translate product reviews and shopper signals into retailer actions, product education and measurable conversion opportunities. See `strategy/13_shopper_product_insights_for_account_growth.md`.
+- **Account Development & Channel Expansion** — identify incremental retailer opportunities, assess route-to-market constraints and prioritise account pilots.
+- **Sales Performance & Forecasting** — develop sell-out, availability, funnel and forecast analysis as partner data becomes available.
+
+## How this project demonstrates the Global Account role
+The project is organised around the job's commercial outputs: prospective account development, distributor-led retail expansion, market research, sales-data insight, purchase-funnel mapping, online asset optimisation, forecasting and sell-out tracking. Analytical methods (Python, SQL, statistics, NLP and visualisation) support these outcomes rather than becoming the headline.
