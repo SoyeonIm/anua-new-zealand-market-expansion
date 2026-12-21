@@ -88,3 +88,6 @@ Independent educational and portfolio research. ANUA, its trademarks and product
 
 ## How this project demonstrates the Global Account role
 The project is organised around the job's commercial outputs: prospective account development, distributor-led retail expansion, market research, sales-data insight, purchase-funnel mapping, online asset optimisation, forecasting and sell-out tracking. Analytical methods (Python, SQL, statistics, NLP and visualisation) support these outcomes rather than becoming the headline.
+
+- **New Zealand Channel Landscape & Account Growth** — channel roles, account-specific growth hypotheses, diligence questions and a proposed 90-day pilot. See `strategy/14_nz_channel_landscape_account_growth.md`.
+- **Visual Storytelling System** — chart inventory, visual standards, decision diagrams and image-use policy. See `strategy/visual_storytelling_system.md`.
